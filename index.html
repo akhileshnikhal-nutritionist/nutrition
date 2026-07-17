@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html class="light" lang="en">
 <head>
 <meta charset="utf-8" />
@@ -63,18 +62,23 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("working").style.display = "none";
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
+		document.getElementById("forClients").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'menu';
-		//toggleMenu(hamburger);
 
         const urlParams = new URLSearchParams(window.location.search);
         const divId = urlParams.get('scrollTo');
         if (divId=='consultation') {
-            //const targetDiv = document.getElementById(divId);
             showConsultation();
         }
+		
+		if (divId=='forClients') {
+            showForClients();
+        }
 
+        // Initialize the embedded food application data list
+        initFoodApp();
 		scrollToTop();
 	}
 	function showMainPage() {
@@ -86,6 +90,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("working").style.display = "none";
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
+		document.getElementById("forClients").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -102,6 +107,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("working").style.display = "none";
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
+		document.getElementById("forClients").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -118,6 +124,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("working").style.display = "none";
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
+		document.getElementById("forClients").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -134,6 +141,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("working").style.display = "none";
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
+		document.getElementById("forClients").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -150,6 +158,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("working").style.display = "none";
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
+		document.getElementById("forClients").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -166,6 +175,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("working").style.display = "block";
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
+		document.getElementById("forClients").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -183,7 +193,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("working").style.display = "none";
 		document.getElementById("aboutMe").style.display = "block";
 		document.getElementById("consultation").style.display = "none";
-		
+		document.getElementById("forClients").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -201,6 +211,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("working").style.display = "none";
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "block";
+		document.getElementById("forClients").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -208,24 +219,40 @@ h1, h2, h3, h4, h5, h6 {
 		
 		scrollToTop();
 	}
+
+	function showForClients() {
+		document.getElementById("mainPage").style.display = "none";
+		document.getElementById("philosophy").style.display = "none";
+		document.getElementById("services").style.display = "none";
+		document.getElementById("stories").style.display = "none";
+		document.getElementById("contact").style.display = "none";
+		document.getElementById("working").style.display = "none";
+		document.getElementById("aboutMe").style.display = "none";
+		document.getElementById("consultation").style.display = "none";
+		document.getElementById("forClients").style.display = "block";
+		
+		var hamburger = document.getElementById("iconToggle");
+		hamburger.name = 'close';
+		toggleMenu(hamburger);
+		
+		showFoodHomeView();
+		scrollToTop();
+	}
 	
 	function toggleMenu(hamburger) {
 	      const navMenu = document.getElementById('nav-menu');
 	      
 	      if (hamburger.name === 'menu') {
-	        // Open menu
 	        hamburger.name = 'close';
 	        navMenu.classList.remove('top-[-400px]', 'opacity-0');
 	        navMenu.classList.add('top-[80px]', 'opacity-100');
 	      } else {
-	        // Close menu
 	        hamburger.name = 'menu';
 	        navMenu.classList.remove('top-[80px]', 'opacity-100');
 	        navMenu.classList.add('top-[-400px]', 'opacity-0');
 	      }
 	    }
 
-	    // Close mobile menu when clicking on a link
 	    document.querySelectorAll('#nav-menu a').forEach(link => {
 	      link.addEventListener('click', () => {
 	        const hamburger = document.querySelector('ion-icon');
@@ -239,7 +266,6 @@ h1, h2, h3, h4, h5, h6 {
 	      });
 	    });
 
-	    // Handle window resize
 	    window.addEventListener('resize', () => {
 	      const navMenu = document.getElementById('nav-menu');
 	      if (window.innerWidth >= 768) {
@@ -254,8 +280,6 @@ h1, h2, h3, h4, h5, h6 {
 	    	    behavior: 'smooth'
 	    	  });
 	    	}
-
-
 </script>
 
 </head>
@@ -264,9 +288,6 @@ h1, h2, h3, h4, h5, h6 {
 	<div
 		class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
 		<div class="layout-container flex h-full grow flex-col">
-
-
-
 
 			<header
 				class="sticky top-0 z-50 w-full bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
@@ -302,9 +323,6 @@ h1, h2, h3, h4, h5, h6 {
 								<li class="mx-4 my-6 md:my-0"><button
 										class="text-text-charcoal dark:text-background-light text-sm font-medium leading-normal hover:text-primary transition-colors"
 										onclick="showServices()">Services &amp; Pricing</button></li>
-								<!-- <li class="mx-4 my-6 md:my-0"><button
-										class="text-text-charcoal dark:text-background-light text-sm font-medium leading-normal hover:text-primary transition-colors"
-										onclick="showStories()">Success Stories</button></li> -->
 								<li class="mx-4 my-6 md:my-0"><button
 										class="text-text-charcoal dark:text-background-light text-sm font-medium leading-normal hover:text-primary transition-colors"
 										onclick="showContact()">Contact</button></li>
@@ -314,6 +332,12 @@ h1, h2, h3, h4, h5, h6 {
 								<li class="mx-4 my-6 md:my-0"><button
 										class="text-text-charcoal dark:text-background-light text-sm font-medium leading-normal hover:text-primary transition-colors"
 										onclick="showAboutMe()">About Me</button></li>
+								
+								<!-- New Integrated "For Clients" Navigation Tab -->
+								<li class="mx-4 my-6 md:my-0"><button
+										class="text-text-charcoal dark:text-background-light text-sm font-medium leading-normal hover:text-primary transition-colors"
+										onclick="showForClients()">For Clients</button></li>
+
 								<li class="mx-4 my-6 md:my-0"><button
 										onclick="showConsultation()"
 										class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
@@ -526,7 +550,7 @@ h1, h2, h3, h4, h5, h6 {
 											<p
 												class="flex items-baseline gap-2 text-text-light dark:text-text-dark">
 												<span
-													class="text-4xl font-black leading-tight tracking-tight">₹999</span>
+													class="text-4xl font-black leading-tight tracking-tight">₹1499</span>
 												<span class="text-base font-medium">per session</span>
 											</p>
 											<p class="text-sm text-text-light/80 dark:text-text-dark/80">A
@@ -566,7 +590,7 @@ h1, h2, h3, h4, h5, h6 {
 											<p
 												class="flex items-baseline gap-2 text-text-light dark:text-text-dark">
 												<span
-													class="text-4xl font-black leading-tight tracking-tight">₹3499</span>
+													class="text-4xl font-black leading-tight tracking-tight">₹4499</span>
 												<span class="text-base font-medium">per month</span>
 											</p>
 											<p class="text-sm text-text-light/80 dark:text-text-dark/80">Ongoing
@@ -604,7 +628,7 @@ h1, h2, h3, h4, h5, h6 {
 											<p
 												class="flex items-baseline gap-2 text-text-light dark:text-text-dark">
 												<span
-													class="text-4xl font-black leading-tight tracking-tight">₹4999</span>
+													class="text-4xl font-black leading-tight tracking-tight">₹5999</span>
 												<span class="text-base font-medium">per program</span>
 											</p>
 											<p class="text-sm text-text-light/80 dark:text-text-dark/80">Get
@@ -643,7 +667,7 @@ h1, h2, h3, h4, h5, h6 {
 											<p
 												class="flex items-baseline gap-2 text-text-light dark:text-text-dark">
 												<span
-													class="text-4xl font-black leading-tight tracking-tight">₹7999</span>
+													class="text-4xl font-black leading-tight tracking-tight">₹9999</span>
 												<span class="text-base font-medium">per program</span>
 											</p>
 											<p class="text-sm text-text-light/80 dark:text-text-dark/80">Special
@@ -681,7 +705,7 @@ h1, h2, h3, h4, h5, h6 {
 											<p
 												class="flex items-baseline gap-2 text-text-light dark:text-text-dark">
 												<span
-													class="text-4xl font-black leading-tight tracking-tight">₹999</span>
+													class="text-4xl font-black leading-tight tracking-tight">₹1499</span>
 												<span class="text-base font-medium">per program</span>
 											</p>
 											<p class="text-sm text-text-light/80 dark:text-text-dark/80">Special
@@ -877,76 +901,6 @@ h1, h2, h3, h4, h5, h6 {
 											bloated after meals, and my skin has never looked better."</p>
 									</div>
 								</div>
-								<div
-									class="bg-white rounded-xl shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300 ease-in-out cursor-pointer group">
-									<div class="relative">
-										<img class="w-full h-56 object-cover"
-											data-alt="A smiling man with short hair"
-											src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKS0RNCzy7T2EGQV0WiELt2FTodMbr0eNTBu3Xn0aaIkiYndz6meEBuoWJvauY8O26t9_bf-Jzi72Z6KM6upUoWtlSU9mhAhqmdt0172kX35qiYsmRub38aZ3-BROFfJfbPUtSywn6ccxKd54AFEJz-buBWnI7K_kTiVw_TatMW5FGsKybHMRPSIC2KNU51wnQUoIqVMLGIRRc08gVWzrRAjEss34EvxifNUhUNHFqY7ieVRv4eahnel85Xgr7egX2bXn8MujEF7nq" />
-										<div
-											class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-										<div class="absolute bottom-0 left-0 p-6">
-											<p
-												class="text-white text-xl font-bold leading-tight line-clamp-3">"More
-												energy than I've had in years. It's incredible."</p>
-										</div>
-									</div>
-									<div class="p-6">
-										<p class="text-text-main font-bold text-lg">David R.</p>
-										<p class="text-text-main/70 mt-2 text-sm">"I was skeptical
-											at first, but the results speak for themselves. I'm more
-											productive at work and have the energy to play with my kids."</p>
-									</div>
-								</div>
-								<div
-									class="bg-white rounded-xl shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300 ease-in-out cursor-pointer group">
-									<div class="relative">
-										<img class="w-full h-56 object-cover"
-											data-alt="A woman with dark hair smiling warmly"
-											src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLgISZJSmSkbF856O7IZdJqb2k59eva4AI-paDg89KRJ9sdgG5B9pYWCGVq8gTOpDUfkWmurVz1XrI8wkSEozcl8sLErwBFyAW1SoiEDoY0CCu2maCAMV6qXGfaQmNeDAME2ndI3mQ7GCSfI1i62Zl314vxGkdyiy55cfsQToftVpTw-uY4ZOJ6kwBAYWziwa9F7KJd3b4VvPZ-kBIP8i2CixhKL5_lLw8pxhPpBS8phZhiBaDO2uVKrnfhdPM9abMA4ecSSO11V68" />
-										<div
-											class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-										<div class="absolute bottom-0 left-0 p-6">
-											<p
-												class="text-white text-xl font-bold leading-tight line-clamp-3">"The
-												best investment I've ever made in my health and well-being."</p>
-										</div>
-									</div>
-									<div class="p-6">
-										<p class="text-text-main font-bold text-lg">Emily T.</p>
-										<p class="text-text-main/70 mt-2 text-sm">"This isn't just
-											about food; it's about a total mindset shift. I feel
-											empowered and in control of my health for the first time."</p>
-									</div>
-								</div>
-								<div
-									class="bg-white rounded-xl shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300 ease-in-out cursor-pointer group">
-									<div class="relative">
-										<img class="w-full h-56 object-cover"
-											data-alt="A pensive man looking to the side"
-											src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmCqn4p717WJo9XMZBFY5uGXlBqQZosC1l4sf9KXhCNvu_WtekAKUlcoUtgbQ8gaEHOqN8gZwIcvLdRxktJyU0wXQJH-IKKtkiNXTOi15webH9XvM64SDxAWnntDyxz0DT-8yY87djUswBjK4eG2VjeMkiPriXL5Iy6UhZFTaCNtgFkzwFFIjZ5JpS8rCxZg4bfTRuCNNVWRv3EM_YMkdhnjsC3xVdVRD2fy3CAvP5ChGgRL7xUspd8lOKWxcMnunV6SpvnetzFpJA" />
-										<div
-											class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-										<div class="absolute bottom-0 left-0 p-6">
-											<p
-												class="text-white text-xl font-bold leading-tight line-clamp-3">"My
-												confidence is through the roof. I finally feel comfortable
-												in my own skin."</p>
-										</div>
-									</div>
-									<div class="p-6">
-										<p class="text-text-main font-bold text-lg">Chris J.</p>
-										<p class="text-text-main/70 mt-2 text-sm">"The support and
-											guidance were phenomenal. I never felt alone in my journey,
-											and the results have been life-changing."</p>
-									</div>
-								</div>
-							</div>
-							<div class="flex justify-center mt-16">
-								<button
-									class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-8 bg-primary text-white text-lg font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-transform transform hover:scale-105">
-									<span class="truncate">Start Your Transformation</span>
-								</button>
 							</div>
 						</div>
 					</div>
@@ -954,7 +908,6 @@ h1, h2, h3, h4, h5, h6 {
 				<div id="contact" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
 					<div class="py-16 sm:py-24">
 						<div class="max-w-4xl mx-auto">
-							<!-- Hero Section -->
 							<div class="text-center mb-12 md:mb-16">
 								<h1
 									class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-text-light dark:text-text-dark">Ready
@@ -965,61 +918,7 @@ h1, h2, h3, h4, h5, h6 {
 									schedule a consultation or ask any questions you may have.</p>
 							</div>
 							<div class="space-y-12 md:space-y-16">
-								<!-- Left Column: Contact Form -->
-								<!-- <div class="bg-white p-8 rounded-xl shadow-md">
-									<h2 class="text-2xl font-bold font-display text-text-main mb-6">Send
-										a Message</h2>
-									<form action="#" class="space-y-6" method="POST">
-										<div>
-											<label class="block text-sm font-medium text-text-main"
-												for="name">Name</label>
-											<div class="mt-1">
-												<input autocomplete="name"
-													class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm bg-background-light py-3 px-4"
-													id="name" name="name" type="text" />
-											</div>
-										</div>
-										<div>
-											<label class="block text-sm font-medium text-text-main"
-												for="email">Email</label>
-											<div class="mt-1">
-												<input autocomplete="email"
-													class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm bg-background-light py-3 px-4"
-													id="email" name="email" type="email" />
-											</div>
-										</div>
-										<div>
-											<label class="block text-sm font-medium text-text-main"
-												for="subject">Subject</label>
-											<div class="mt-1">
-												<select
-													class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm bg-background-light py-3 px-4"
-													id="subject" name="subject">
-													<option>General Inquiry</option>
-													<option>Booking Request</option>
-													<option>Feedback</option>
-												</select>
-											</div>
-										</div>
-										<div>
-											<label class="block text-sm font-medium text-text-main"
-												for="message">Message</label>
-											<div class="mt-1">
-												<textarea
-													class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm bg-background-light py-3 px-4"
-													id="message" name="message" rows="4"></textarea>
-											</div>
-										</div>
-										<div>
-											<button
-												class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-bold text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors"
-												type="submit">Send Message</button>
-										</div>
-									</form>
-								</div> -->
-								<!-- Right Column: Contact Details & Booking CTA -->
 								<div class="space-y-12">
-									<!-- Contact Information Card -->
 									<div>
 										<h2
 											class="text-2xl font-bold font-display text-text-main mb-4">Social
@@ -1085,64 +984,6 @@ h1, h2, h3, h4, h5, h6 {
 										</div>
 									</div>
 
-									<!-- <div>
-										<h2
-											class="text-2xl font-bold font-display text-text-main mb-4">Contact
-											Details</h2>
-										<div class="space-y-4">
-											<div
-												class="flex items-center gap-4 bg-white p-4 rounded-lg shadow-sm">
-												<div
-													class="flex items-center justify-center rounded-full bg-secondary shrink-0 size-10">
-													<span class="material-symbols-outlined text-text-main">mail</span>
-												</div>
-												<p
-													class="text-text-main text-base font-medium flex-1 truncate">akhilesh.nikhal@nutritionist.com</p>
-											</div>
-											<div
-												class="flex items-center gap-4 bg-white p-4 rounded-lg shadow-sm">
-												<div
-													class="flex items-center justify-center rounded-full bg-secondary shrink-0 size-10">
-													<span class="material-symbols-outlined text-text-main">phone</span>
-												</div>
-												<p
-													class="text-text-main text-base font-medium flex-1 truncate">+91
-													9876543210</p>
-											</div>
-											Social Media Links (Optional)
-											<div
-												class="flex items-center gap-4 bg-white p-4 rounded-lg shadow-sm">
-												<div
-													class="flex items-center justify-center rounded-full bg-secondary shrink-0 size-10">
-													<span class="material-symbols-outlined text-text-main">group</span>
-												</div>
-												<div class="flex space-x-4">
-													<a
-														class="text-text-main/70 hover:text-primary transition-colors"
-														href="#"> <svg aria-hidden="true" class="h-6 w-6"
-															fill="currentColor" viewbox="0 0 24 24">
-												<path clip-rule="evenodd"
-																d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
-																fill-rule="evenodd"></path></svg>
-													</a> <a
-														class="text-text-main/70 hover:text-primary transition-colors"
-														href="#"> <svg aria-hidden="true" class="h-6 w-6"
-															fill="currentColor" viewbox="0 0 24 24">
-												<path
-																d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg>
-													</a> <a
-														class="text-text-main/70 hover:text-primary transition-colors"
-														href="#"> <svg aria-hidden="true" class="h-6 w-6"
-															fill="currentColor" viewbox="0 0 24 24">
-												<path clip-rule="evenodd"
-																d="M12 2C6.477 2 2 6.477 2 12.001c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12.001C22 6.477 17.523 2 12 2z"
-																fill-rule="evenodd"></path></svg>
-													</a>
-												</div>
-											</div>
-										</div>
-									</div> -->
-									<!-- Booking CTA -->
 									<div class="bg-primary/20 p-8 rounded-xl text-center">
 										<h2
 											class="text-2xl font-bold font-display text-text-main mb-3">Want
@@ -1174,7 +1015,6 @@ h1, h2, h3, h4, h5, h6 {
 									wellness goals.</p>
 							</div>
 							<div class="space-y-12 md:space-y-16">
-								<!-- Session Formats -->
 								<section>
 									<h2
 										class="font-display text-2xl md:text-3xl font-bold text-text-color mb-6 text-center">Session
@@ -1204,7 +1044,6 @@ h1, h2, h3, h4, h5, h6 {
 										</div>
 									</div>
 								</section>
-								<!-- What You'll Need -->
 								<section>
 									<div class="bg-accent/20 rounded-lg p-8 md:p-12">
 										<h2
@@ -1249,17 +1088,14 @@ h1, h2, h3, h4, h5, h6 {
 										</div>
 									</div>
 								</section>
-								<!-- Scheduling & Communication -->
 								<section>
 									<h2
 										class="font-display text-2xl md:text-3xl font-bold text-text-color mb-8 text-center">Scheduling
 										&amp; Communication</h2>
 									<div class="relative max-w-2xl mx-auto">
-										<!-- Timeline line -->
 										<div
 											class="absolute left-4 md:left-1/2 top-4 bottom-4 w-0.5 bg-primary/30"></div>
 										<div class="space-y-10">
-											<!-- Step 1 -->
 											<div class="relative flex items-start gap-6">
 												<div
 													class="absolute left-4 top-4 -translate-x-1/2 flex items-center justify-center size-8 bg-primary rounded-full text-white font-bold z-10">1</div>
@@ -1271,7 +1107,6 @@ h1, h2, h3, h4, h5, h6 {
 												</div>
 												<div class="hidden md:block w-1/2"></div>
 											</div>
-											<!-- Step 2 -->
 											<div class="relative flex items-start gap-6">
 												<div
 													class="absolute left-4 top-4 -translate-x-1/2 flex items-center justify-center size-8 bg-primary rounded-full text-white font-bold z-10">2</div>
@@ -1284,7 +1119,6 @@ h1, h2, h3, h4, h5, h6 {
 														travel etc.</p>
 												</div>
 											</div>
-											<!-- Step 3 -->
 											<div class="relative flex items-start gap-6">
 												<div
 													class="absolute left-4 top-4 -translate-x-1/2 flex items-center justify-center size-8 bg-primary rounded-full text-white font-bold z-10">3</div>
@@ -1299,7 +1133,6 @@ h1, h2, h3, h4, h5, h6 {
 										</div>
 									</div>
 								</section>
-								<!-- CTA -->
 								<div class="text-center pt-12">
 									<button onclick="showConsultation()"
 										class="flex mx-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-10 bg-primary text-white text-lg font-bold shadow-lg hover:bg-primary/90 transition-colors transform hover:scale-105">
@@ -1313,7 +1146,6 @@ h1, h2, h3, h4, h5, h6 {
 				<div id="aboutMe">
 					<div class="container mx-auto max-w-4xl px-6 py-16 sm:py-24">
 						<div class="flex flex-col items-center gap-12 lg:gap-16">
-							<!-- Hero Section -->
 							<section
 								class="flex w-full flex-col items-center gap-8 text-center">
 								<img class="h-40 w-40 rounded-full object-cover shadow-lg"
@@ -1328,7 +1160,6 @@ h1, h2, h3, h4, h5, h6 {
 										with a personal touch.</p>
 								</div>
 							</section>
-							<!-- Personal Journey Section -->
 							<section class="w-full space-y-6">
 								<h2 class="font-display text-3xl font-bold text-text-body">The
 									"Why" Behind My Passion</h2>
@@ -1344,7 +1175,6 @@ h1, h2, h3, h4, h5, h6 {
                                     <p>This isn't just a career for me, it's a calling born from my own story of transformation.</p>
 								</div>
 							</section>
-							<!-- Professional Motto/Philosophy Section -->
 							<section class="w-full space-y-6">
 								<h2 class="font-display text-3xl font-bold text-text-body">My
 									Philosophy: Wellness Without the Overwhelm</h2>
@@ -1362,20 +1192,14 @@ h1, h2, h3, h4, h5, h6 {
 									is on education and empowerment, giving you the tools to make
 									intuitive, informed choices that last a lifetime.</p>
 							</section>
-							<!-- Credentials Section -->
 							<section class="w-full space-y-6">
 								<h2 class="font-display text-3xl font-bold text-text-body">Credentials
 									&amp; Education</h2>
 								<ul class="list-disc space-y-2 pl-5 text-base text-text-body/90">
 									<li><strong>Certified Performance Nutritionist</strong>
 										- K11 School of Fitness Sciences</li>
-									<!-- <li><strong>M.S. in Human Nutrition</strong> - University
-										of Bridgeport</li>
-									<li><strong>Member of the American Nutrition
-											Association (ANA)</strong></li> -->
 								</ul>
 							</section>
-							<!-- CTA Section -->
 							<section
 								class="w-full rounded-xl bg-primary/20 p-8 text-center sm:p-12">
 								<div class="flex flex-col items-center gap-4">
@@ -1400,7 +1224,6 @@ h1, h2, h3, h4, h5, h6 {
 
 							<div
 								class="layout-content-container flex w-full max-w-4xl flex-col gap-8">
-								<!-- Page Heading -->
 								<div class="flex flex-col gap-3 text-center">
 									<h1
 										class="font-display text-4xl md:text-5xl font-bold text-text-color tracking-tight leading-tight">Book
@@ -1411,15 +1234,12 @@ h1, h2, h3, h4, h5, h6 {
 										call. I look forward to connecting with you and discussing
 										your wellness goals.</p>
 								</div>
-								<!-- BodyText -->
 								<p class="text-center text-sm text-brand-charcoal/60">Please
 									note: The form below is an interactive scheduling tool. It may
 									take a moment to load.</p>
-								<!-- Embedded Iframe for Google Form -->
 								<div
 									class="relative w-full overflow-hidden rounded-xl bg-brand-powder-blue/20"
 									style="min-height: 700px">
-									<!-- Loading Indicator -->
 									<div
 										class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-brand-cream">
 										<div
@@ -1432,7 +1252,6 @@ h1, h2, h3, h4, h5, h6 {
 										src="https://docs.google.com/forms/d/e/1FAIpQLScPThM9qpNXl2ixHP3BkTZaDzGiwD9ZnAQBsvd4-WPz0LEMEQ/viewform?embedded=true"
 										style="min-height: 1700px" width="100%">Loading…</iframe>
 								</div>
-								<!-- Supporting Text/FAQ Section -->
 								<div
 									class="flex flex-col items-center gap-4 rounded-lg border border-brand-sage/20 bg-white p-6 text-center">
 									<p class="text-base text-brand-charcoal/80">Have questions
@@ -1453,9 +1272,277 @@ h1, h2, h3, h4, h5, h6 {
 						</div>
 					</div>
 				</div>
+
+				<!-- Integrated Food Insights View Container -->
+				<div id="forClients" class="px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto py-12" style="display:none;">
+					
+					<!-- Inner App Food Home View Layout -->
+					<div id="food-home-view" class="space-y-8">
+						<div class="text-center sm:text-left mb-6">
+							<h2 class="text-3xl font-serif font-bold text-text-charcoal dark:text-background-light mb-2">Sodium-Carb Database</h2>
+							<p class="text-sm text-text-charcoal/70 dark:text-background-light/70">Click an item below to perform custom dietary screening parameters.</p>
+						</div>
+						<div id="food-categories-container" class="space-y-6">
+							<!-- Populated via Javascript initialization scripts -->
+						</div>
+					</div>
+
+					<!-- Inner App Food Detail View Layout -->
+					<div id="food-detail-view" class="hidden space-y-6">
+						<button onclick="showFoodHomeView()" class="inline-flex items-center gap-2 px-5 py-2 bg-white border border-primary/40 hover:bg-gray-50 text-text-charcoal rounded-lg shadow-sm font-medium transition-all transform active:scale-95 text-sm">
+							<span class="material-symbols-outlined text-sm">arrow_back</span> Back to Items
+						</button>
+						
+						<div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-lg overflow-hidden">
+							<div class="w-full h-48 sm:h-56 bg-gradient-to-br from-secondary/40 to-primary/20 flex flex-col items-center justify-center text-primary relative">
+								<span class="material-symbols-outlined text-6xl opacity-75">local_dining</span>
+								<div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-lg shadow-sm">
+									<h3 id="food-detail-name" class="text-xl font-serif font-bold text-text-charcoal leading-tight">Food Name</h3>
+									<p id="food-detail-category" class="text-xs text-text-charcoal/60 uppercase tracking-wider font-semibold mt-0.5">Category</p>
+								</div>
+							</div>
+							
+							<div class="p-6 space-y-6">
+								<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+									<div class="bg-background-light/50 p-4 rounded-lg border border-primary/10 flex justify-between items-center">
+										<div>
+											<p class="text-xs text-text-charcoal/60 font-medium uppercase tracking-wider">Sodium</p>
+											<p id="food-detail-sodium" class="text-2xl font-bold mt-1 text-text-charcoal">0 mg</p>
+										</div>
+										<span class="material-symbols-outlined text-primary/60 text-2xl">science</span>
+									</div>
+									<div class="bg-background-light/50 p-4 rounded-lg border border-primary/10 flex justify-between items-center">
+										<div>
+											<p class="text-xs text-text-charcoal/60 font-medium uppercase tracking-wider">Carbohydrate</p>
+											<p id="food-detail-carbs" class="text-2xl font-bold mt-1 text-text-charcoal">0 g</p>
+										</div>
+										<span class="material-symbols-outlined text-primary/60 text-2xl">grain</span>
+									</div>
+								</div>
+
+								<div>
+									<p class="text-xs text-text-charcoal/50 uppercase tracking-wider font-bold mb-2 text-center sm:text-left">Health Screening Assessment</p>
+									<div id="food-rating-box" class="w-full text-center py-4 px-6 rounded-xl font-bold text-white uppercase tracking-widest text-sm shadow-inner transition-colors duration-300">
+										Status
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
 			</main>
 
 		</div>
 	</div>
+
+	<!-- Nutritional Application Backend Framework Scripts -->
+	<script>
+		const foodDatabase = [
+	// Home-Cooked Staples & Breads
+	{ name: "Aloo Gobi (Home-style)", sodium: 290, carbs: 15.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Aloo Paratha (with shallow fry)", sodium: 380, carbs: 42.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Bajra Roti (Pearl Millet)", sodium: 150, carbs: 62.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Bhindi Masala (Okra)", sodium: 240, carbs: 9.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Curd Rice", sodium: 210, carbs: 18.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Jowar Roti (Sorghum)", sodium: 140, carbs: 68.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Khichdi (Rice & Moong Dal)", sodium: 220, carbs: 22.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Mixed Vegetable Sabzi (Dry)", sodium: 250, carbs: 10.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Phulka (without oil/ghee)", sodium: 110, carbs: 48.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Plain Boiled Brown Rice", sodium: 4, carbs: 25.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Plain Boiled White Rice", sodium: 5, carbs: 28.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Plain Dal Tadka (Arhar/Toor)", sodium: 280, carbs: 12.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Plain Paratha (Home-style)", sodium: 260, carbs: 46.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Plain Roti / Chapati (Whole Wheat)", sodium: 120, carbs: 45.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Poha (Flattened rice with veggies)", sodium: 340, carbs: 26.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Poori (Deep Fried wheat bread)", sodium: 310, carbs: 50.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Ragi Roti (Finger Millet)", sodium: 160, carbs: 65.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Rasam", sodium: 420, carbs: 4.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Sambar", sodium: 390, carbs: 8.0, category: "Home-Cooked Staples & Breads" },
+	{ name: "Upma (Semolina/Suji porridge)", sodium: 320, carbs: 21.0, category: "Home-Cooked Staples & Breads" },
+
+	// Restaurant & Dhaba Prep
+	{ name: "Bhatura (Deep-fried bread)", sodium: 410, carbs: 52.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Butter Chicken", sodium: 680, carbs: 7.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Butter Naan", sodium: 460, carbs: 48.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Butter Paneer Masala", sodium: 640, carbs: 8.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Chicken Biryani", sodium: 510, carbs: 28.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Chicken Tikka Masala", sodium: 630, carbs: 8.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Chole Bhature (Chole curry portion)", sodium: 590, carbs: 18.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Dal Makhani", sodium: 520, carbs: 14.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Garlic Naan", sodium: 480, carbs: 50.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Kadai Paneer", sodium: 610, carbs: 9.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Malai Kofta", sodium: 620, carbs: 16.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Palak Paneer", sodium: 490, carbs: 6.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Paneer Tikka (Dry starter)", sodium: 580, carbs: 6.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Tandoori Roti", sodium: 320, carbs: 46.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Veg Biryani", sodium: 480, carbs: 32.0, category: "Restaurant & Dhaba Prep" },
+	{ name: "Veg Korma", sodium: 450, carbs: 11.0, category: "Restaurant & Dhaba Prep" },
+
+	// Street Food & Snacks
+	{ name: "Aloo Tikki Chat", sodium: 690, carbs: 28.0, category: "Street Food & Snacks" },
+	{ name: "Bhel Puri", sodium: 780, carbs: 58.0, category: "Street Food & Snacks" },
+	{ name: "Dahi Vada / Dahi Bhalla", sodium: 490, carbs: 19.0, category: "Street Food & Snacks" },
+	{ name: "Dhokla (Khaman)", sodium: 680, carbs: 22.0, category: "Street Food & Snacks" },
+	{ name: "Idli (Steamed rice cake)", sodium: 180, carbs: 28.0, category: "Street Food & Snacks" },
+	{ name: "Kachori (Pyaaz/Khasta)", sodium: 560, carbs: 44.0, category: "Street Food & Snacks" },
+	{ name: "Khandvi", sodium: 520, carbs: 16.0, category: "Street Food & Snacks" },
+	{ name: "Masala Dosa (with potato filling)", sodium: 390, carbs: 29.0, category: "Street Food & Snacks" },
+	{ name: "Medu Vada", sodium: 410, carbs: 25.0, category: "Street Food & Snacks" },
+	{ name: "Mysore Masala Dosa", sodium: 460, carbs: 31.0, category: "Street Food & Snacks" },
+	{ name: "Pani Puri/Golgappa (with water)", sodium: 820, carbs: 24.0, category: "Street Food & Snacks" },
+	{ name: "Pav Bhaji (Bhaji portion)", sodium: 620, carbs: 14.0, category: "Street Food & Snacks" },
+	{ name: "Samosa (Potato filling)", sodium: 480, carbs: 38.0, category: "Street Food & Snacks" },
+	{ name: "Vada Pav", sodium: 540, carbs: 40.0, category: "Street Food & Snacks" },
+
+	// Indo-Chinese & Fast Food
+	{ name: "Chilli Chicken", sodium: 960, carbs: 11.0, category: "Indo-Chinese & Fast Food" },
+	{ name: "Chilli Paneer (Dry)", sodium: 890, carbs: 12.0, category: "Indo-Chinese & Fast Food" },
+	{ name: "Fried Momos (Veg)", sodium: 460, carbs: 28.0, category: "Indo-Chinese & Fast Food" },
+	{ name: "Manchow Soup", sodium: 810, carbs: 8.0, category: "Indo-Chinese & Fast Food" },
+	{ name: "Momos (Steamed Veg)", sodium: 420, carbs: 26.0, category: "Indo-Chinese & Fast Food" },
+	{ name: "Spring Rolls (Veg)", sodium: 550, carbs: 30.0, category: "Indo-Chinese & Fast Food" },
+	{ name: "Veg Fried Rice", sodium: 780, carbs: 36.0, category: "Indo-Chinese & Fast Food" },
+	{ name: "Veg Hakka Noodles", sodium: 850, carbs: 34.0, category: "Indo-Chinese & Fast Food" },
+	{ name: "Veg Manchurian (Gravy)", sodium: 920, carbs: 15.0, category: "Indo-Chinese & Fast Food" },
+
+	// Packaged Snacks & Namkeens
+	{ name: "Aloo Bhujia", sodium: 820, carbs: 42.0, category: "Packaged Snacks & Namkeens" },
+	{ name: "Glucose Biscuits (e.g., Parle-G)", sodium: 310, carbs: 77.0, category: "Packaged Snacks & Namkeens" },
+	{ name: "Masala Peanuts", sodium: 680, carbs: 22.0, category: "Packaged Snacks & Namkeens" },
+	{ name: "Masala Potato Chips", sodium: 780, carbs: 50.0, category: "Packaged Snacks & Namkeens" },
+	{ name: "Moong Dal Snacking (Salted)", sodium: 740, carbs: 46.0, category: "Packaged Snacks & Namkeens" },
+	{ name: "Murukku / Chakli", sodium: 610, carbs: 56.0, category: "Packaged Snacks & Namkeens" },
+	{ name: "Potato Chips (Salted classic)", sodium: 530, carbs: 52.0, category: "Packaged Snacks & Namkeens" },
+	{ name: "Roasted Chana (Salted)", sodium: 580, carbs: 58.0, category: "Packaged Snacks & Namkeens" },
+	{ name: "Salted Biscuits (e.g., Monaco)", sodium: 980, carbs: 62.0, category: "Packaged Snacks & Namkeens" },
+	{ name: "Soan Papdi", sodium: 45, carbs: 64.0, category: "Packaged Snacks & Namkeens" },
+
+	// Instant Foods & Ready-to-Eat
+	{ name: "Instant Masala Noodles (Cooked)", sodium: 380, carbs: 22.0, category: "Instant Foods & Ready-to-Eat" },
+	{ name: "Instant Masala Noodles (Dry Pack)", sodium: 1250, carbs: 63.0, category: "Instant Foods & Ready-to-Eat" },
+	{ name: "Instant Poha Mix (Dry)", sodium: 890, carbs: 72.0, category: "Instant Foods & Ready-to-Eat" },
+	{ name: "Instant Tomato Soup (Prepared)", sodium: 360, carbs: 7.0, category: "Instant Foods & Ready-to-Eat" },
+	{ name: "Instant Upma Mix (Dry)", sodium: 940, carbs: 68.0, category: "Instant Foods & Ready-to-Eat" },
+	{ name: "Ready-to-Eat Dal Makhani (Packaged)", sodium: 490, carbs: 12.0, category: "Instant Foods & Ready-to-Eat" },
+	{ name: "Ready-to-Eat Pav Bhaji (Packaged)", sodium: 580, carbs: 16.0, category: "Instant Foods & Ready-to-Eat" },
+
+	// Pickles & Condiments
+	{ name: "Coconut Chutney", sodium: 340, carbs: 8.0, category: "Pickles & Condiments" },
+	{ name: "Garlic Chutney (Dry)", sodium: 1450, carbs: 28.0, category: "Pickles & Condiments" },
+	{ name: "Green Chilli Pickle", sodium: 3800, carbs: 8.0, category: "Pickles & Condiments" },
+	{ name: "Lime Pickle (Salt/Spiced)", sodium: 4600, carbs: 14.0, category: "Pickles & Condiments" },
+	{ name: "Mango Pickle (Oil-based)", sodium: 4200, carbs: 12.0, category: "Pickles & Condiments" },
+	{ name: "Mint-Coriander Chutney (Green)", sodium: 720, carbs: 6.0, category: "Pickles & Condiments" },
+	{ name: "Mixed Vegetable Pickle", sodium: 410, carbs: 11.0, category: "Pickles & Condiments" },
+	{ name: "Tamarind Chutney (Imli sweet)", sodium: 480, carbs: 62.0, category: "Pickles & Condiments" },
+	{ name: "Tomato Ketchup", sodium: 910, carbs: 26.0, category: "Pickles & Condiments" },
+
+	// Desserts & Dairy
+	{ name: "Chaas (Buttermilk with salt)", sodium: 280, carbs: 3.5, category: "Desserts & Dairy" },
+	{ name: "Chocolate Ice Cream", sodium: 60, carbs: 25.0, category: "Desserts & Dairy" },
+	{ name: "Gajar Ka Halwa", sodium: 65, carbs: 34.0, category: "Desserts & Dairy" },
+	{ name: "Gulab Jamun (with syrup)", sodium: 90, carbs: 66.0, category: "Desserts & Dairy" },
+	{ name: "Jalebi", sodium: 120, carbs: 70.0, category: "Desserts & Dairy" },
+	{ name: "Kheer (Rice Pudding)", sodium: 55, carbs: 22.0, category: "Desserts & Dairy" },
+	{ name: "Kulfi (Pista/Badam)", sodium: 85, carbs: 32.0, category: "Desserts & Dairy" },
+	{ name: "Mishti Doi", sodium: 60, carbs: 24.0, category: "Desserts & Dairy" },
+	{ name: "Paneer (Raw/Fresh)", sodium: 25, carbs: 3.5, category: "Desserts & Dairy" },
+	{ name: "Plain Curd/ Dahi", sodium: 40, carbs: 4.5, category: "Desserts & Dairy" },
+	{ name: "Rasgulla (with syrup)", sodium: 45, carbs: 48.0, category: "Desserts & Dairy" },
+	{ name: "Salted Lassi", sodium: 220, carbs: 4.0, category: "Desserts & Dairy" },
+	{ name: "Shrikhand", sodium: 50, carbs: 42.0, category: "Desserts & Dairy" },
+	{ name: "Sweet Lassi", sodium: 45, carbs: 15.0, category: "Desserts & Dairy" }
+];
+
+		function groupByCategory(data) {
+			return data.reduce((groups, item) => {
+				if (!groups[item.category]) {
+					groups[item.category] = [];
+				}
+				groups[item.category].push(item);
+				return groups;
+			}, {});
+		}
+
+		function evaluateHealthRating(sodium, carbs) {
+			if (sodium < 320) {
+				if (carbs < 20) {
+					return { text: "Approved", class: "bg-emerald-600 border border-emerald-700" };
+				} else if (carbs >= 20 && carbs <= 30) {
+					return { text: "Less Quantity Only", class: "bg-amber-500 border border-amber-600" };
+				} else {
+					return { text: "Harmful", class: "bg-red-600 border border-red-700" };
+				}
+			} else if (sodium >= 320 && sodium <= 500) {
+				if (carbs < 20) {
+					return { text: "Less quantity only", class: "bg-amber-500 border border-amber-600" };
+				} else {
+					return { text: "Harmful", class: "bg-red-600 border border-red-700" };
+				}
+			} else {
+				return { text: "Harmful", class: "bg-red-600 border border-red-700" };
+			}
+		}
+
+		function initFoodApp() {
+			const container = document.getElementById("food-categories-container");
+			const groupedData = groupByCategory(foodDatabase);
+
+			for (const category in groupedData) {
+				const section = document.createElement("div");
+				section.className = "space-y-3";
+
+				const title = document.createElement("h3");
+				title.className = "text-lg font-serif font-bold text-text-charcoal/90 border-b border-primary/20 pb-1 mt-4";
+				title.innerText = category;
+				section.appendChild(title);
+
+				const list = document.createElement("div");
+				list.className = "bg-white dark:bg-background-dark/30 rounded-xl border border-primary/20 shadow-sm divide-y divide-primary/10 overflow-hidden";
+
+				groupedData[category].forEach(item => {
+					const row = document.createElement("div");
+					row.className = "flex justify-between items-center px-4 py-3.5 hover:bg-background-light/40 cursor-pointer transition-colors group";
+					row.onclick = () => showFoodDetailView(item);
+					
+					row.innerHTML = `
+						<span class="text-sm font-medium text-text-charcoal group-hover:translate-x-0.5 transition-transform">
+							${item.name}
+						</span>
+						<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform text-lg">
+							chevron_right
+						</span>
+					`;
+					list.appendChild(row);
+				});
+
+				section.appendChild(list);
+				container.appendChild(section);
+			}
+		}
+
+		function showFoodDetailView(item) {
+			document.getElementById("food-home-view").classList.add("hidden");
+			document.getElementById("food-detail-view").classList.remove("hidden");
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+
+			document.getElementById("food-detail-name").innerText = item.name;
+			document.getElementById("food-detail-category").innerText = item.category;
+			document.getElementById("food-detail-sodium").innerText = `${item.sodium} mg`;
+			document.getElementById("food-detail-carbs").innerText = `${item.carbs} g`;
+
+			const rating = evaluateHealthRating(item.sodium, item.carbs);
+			const box = document.getElementById("food-rating-box");
+			box.innerText = rating.text;
+			box.className = `w-full text-center py-4 px-6 rounded-xl font-bold text-white uppercase tracking-widest transition-all ${rating.class}`;
+		}
+
+		function showFoodHomeView() {
+			document.getElementById("food-detail-view").classList.add("hidden");
+			document.getElementById("food-home-view").classList.remove("hidden");
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		}
+	</script>
 </body>
 </html>
