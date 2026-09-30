@@ -73,7 +73,7 @@ h1, h2, h3, h4, h5, h6 {
             showConsultation();
         }
 		
-		if (divId=='forClients') {
+		if (divId=='forClients' || divId=='2Surprise') {
             showForClients();
         }
 		
@@ -239,7 +239,7 @@ h1, h2, h3, h4, h5, h6 {
 		hamburger.name = 'close';
 		toggleMenu(hamburger);
 		
-		showFoodHomeView();
+		toggleForClientsContent();
 		scrollToTop();
 	}
 	
