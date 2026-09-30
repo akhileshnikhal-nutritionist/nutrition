@@ -76,6 +76,10 @@ h1, h2, h3, h4, h5, h6 {
 		if (divId=='forClients') {
             showForClients();
         }
+		
+		if (divId=='7Surprise') {
+            show7Surprise();
+        }
 
         // Initialize the embedded food application data list
         initFoodApp();
@@ -239,6 +243,24 @@ h1, h2, h3, h4, h5, h6 {
 		scrollToTop();
 	}
 	
+	function show7Surprise() {
+		document.getElementById("mainPage").style.display = "none";
+		document.getElementById("philosophy").style.display = "none";
+		document.getElementById("services").style.display = "none";
+		document.getElementById("stories").style.display = "none";
+		document.getElementById("contact").style.display = "none";
+		document.getElementById("working").style.display = "none";
+		document.getElementById("aboutMe").style.display = "none";
+		document.getElementById("consultation").style.display = "none";
+		document.getElementById("forClients").style.display = "block";
+		
+		var hamburger = document.getElementById("iconToggle");
+		hamburger.name = 'close';
+		toggleMenu(hamburger);
+		
+		toggle7SurpriseContent();
+		scrollToTop();
+	}
 	function toggleMenu(hamburger) {
 	      const navMenu = document.getElementById('nav-menu');
 	      
@@ -252,7 +274,43 @@ h1, h2, h3, h4, h5, h6 {
 	        navMenu.classList.add('top-[-400px]', 'opacity-0');
 	      }
 	    }
+		
+		
+		function toggleForClientsContent() {
+    const content = document.getElementById("clientsCollapsibleContent");
+    const btnText = document.getElementById("clientsBtnText");
+    const btnIcon = document.getElementById("clientsBtnIcon");
 
+    const isHidden = content.classList.contains("hidden");
+
+    if (isHidden) {
+        content.classList.remove("hidden");
+        btnText.innerText = "Hide";
+        btnIcon.style.transform = "rotate(180deg)";
+    } else {
+        content.classList.add("hidden");
+        btnText.innerText = "Show";
+        btnIcon.style.transform = "rotate(0deg)";
+    }
+}
+
+function toggle7SurpriseContent() {
+    const content = document.getElementById("surprise7CollapsibleContent");
+    const btnText = document.getElementById("surprise7BtnText");
+    const btnIcon = document.getElementById("surprise7BtnIcon");
+
+    const isHidden = content.classList.contains("hidden");
+
+    if (isHidden) {
+        content.classList.remove("hidden");
+        btnText.innerText = "Hide";
+        btnIcon.style.transform = "rotate(180deg)";
+    } else {
+        content.classList.add("hidden");
+        btnText.innerText = "Show";
+        btnIcon.style.transform = "rotate(0deg)";
+    }
+}
 	    document.querySelectorAll('#nav-menu a').forEach(link => {
 	      link.addEventListener('click', () => {
 	        const hamburger = document.querySelector('ion-icon');
@@ -1274,63 +1332,128 @@ h1, h2, h3, h4, h5, h6 {
 				</div>
 
 				<!-- Integrated Food Insights View Container -->
-				<div id="forClients" class="px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto py-12" style="display:none;">
-					
-					<!-- Inner App Food Home View Layout -->
-					<div id="food-home-view" class="space-y-8">
-						<div class="text-center sm:text-left mb-6">
-							<h2 class="text-3xl font-serif font-bold text-text-charcoal dark:text-background-light mb-2">Sodium-Carb Database</h2>
-							<p class="text-sm text-text-charcoal/70 dark:text-background-light/70">Click an item below to perform custom dietary screening parameters.</p>
-						</div>
-						<div id="food-categories-container" class="space-y-6">
-							<!-- Populated via Javascript initialization scripts -->
-						</div>
-					</div>
+				<!-- Integrated Food Insights View Container -->
+<div id="forClients" class="px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto py-12" style="display:none;">
+    <div id="2_Surprise">
+    <!-- Collapsible Trigger Card -->
+    <div class="flex flex-col sm:flex-row items-center justify-between p-6 bg-white dark:bg-background-dark/50 rounded-xl border border-primary/30 shadow-sm mb-6 gap-4">
+        <div>
+            <h2 class="text-2xl font-serif font-bold text-text-charcoal dark:text-background-light">Sodium-Carb Database</h2>
+            <p class="text-sm text-text-charcoal/70 dark:text-background-light/70 mt-1">Screen common foods against custom dietary thresholds.</p>
+        </div>
+        <button id="toggleClientsBtn" onclick="toggleForClientsContent()" 
+            class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-all shadow-sm shrink-0">
+            <span id="clientsBtnText">Show</span>
+            <span id="clientsBtnIcon" class="material-symbols-outlined text-lg transition-transform duration-300">expand_more</span>
+        </button>
+    </div>
 
-					<!-- Inner App Food Detail View Layout -->
-					<div id="food-detail-view" class="hidden space-y-6">
-						<button onclick="showFoodHomeView()" class="inline-flex items-center gap-2 px-5 py-2 bg-white border border-primary/40 hover:bg-gray-50 text-text-charcoal rounded-lg shadow-sm font-medium transition-all transform active:scale-95 text-sm">
-							<span class="material-symbols-outlined text-sm">arrow_back</span> Back to Items
-						</button>
-						
-						<div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-lg overflow-hidden">
-							<div class="w-full h-48 sm:h-56 bg-gradient-to-br from-secondary/40 to-primary/20 flex flex-col items-center justify-center text-primary relative">
-								<span class="material-symbols-outlined text-6xl opacity-75">local_dining</span>
-								<div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-lg shadow-sm">
-									<h3 id="food-detail-name" class="text-xl font-serif font-bold text-text-charcoal leading-tight">Food Name</h3>
-									<p id="food-detail-category" class="text-xs text-text-charcoal/60 uppercase tracking-wider font-semibold mt-0.5">Category</p>
-								</div>
-							</div>
-							
-							<div class="p-6 space-y-6">
-								<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-									<div class="bg-background-light/50 p-4 rounded-lg border border-primary/10 flex justify-between items-center">
-										<div>
-											<p class="text-xs text-text-charcoal/60 font-medium uppercase tracking-wider">Sodium</p>
-											<p id="food-detail-sodium" class="text-2xl font-bold mt-1 text-text-charcoal">0 mg</p>
-										</div>
-										<span class="material-symbols-outlined text-primary/60 text-2xl">science</span>
-									</div>
-									<div class="bg-background-light/50 p-4 rounded-lg border border-primary/10 flex justify-between items-center">
-										<div>
-											<p class="text-xs text-text-charcoal/60 font-medium uppercase tracking-wider">Carbohydrate</p>
-											<p id="food-detail-carbs" class="text-2xl font-bold mt-1 text-text-charcoal">0 g</p>
-										</div>
-										<span class="material-symbols-outlined text-primary/60 text-2xl">grain</span>
-									</div>
-								</div>
+    <!-- Collapsible Content Wrapper (Hidden by default) -->
+    <div id="clientsCollapsibleContent" class="hidden space-y-8">
+        
+        <!-- Inner App Food Home View Layout -->
+        <div id="food-home-view" class="space-y-8">
+            <div id="food-categories-container" class="space-y-6">
+                <!-- Populated via Javascript initialization scripts -->
+            </div>
+        </div>
 
-								<div>
-									<p class="text-xs text-text-charcoal/50 uppercase tracking-wider font-bold mb-2 text-center sm:text-left">Health Screening Assessment</p>
-									<div id="food-rating-box" class="w-full text-center py-4 px-6 rounded-xl font-bold text-white uppercase tracking-widest text-sm shadow-inner transition-colors duration-300">
-										Status
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+        <!-- Inner App Food Detail View Layout -->
+        <div id="food-detail-view" class="hidden space-y-6">
+            <button onclick="showFoodHomeView()" class="inline-flex items-center gap-2 px-5 py-2 bg-white border border-primary/40 hover:bg-gray-50 text-text-charcoal rounded-lg shadow-sm font-medium transition-all transform active:scale-95 text-sm">
+                <span class="material-symbols-outlined text-sm">arrow_back</span> Back to Items
+            </button>
+            
+            <div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-lg overflow-hidden">
+                <div class="w-full h-48 sm:h-56 bg-gradient-to-br from-secondary/40 to-primary/20 flex flex-col items-center justify-center text-primary relative">
+                    <span class="material-symbols-outlined text-6xl opacity-75">local_dining</span>
+                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-lg shadow-sm">
+                        <h3 id="food-detail-name" class="text-xl font-serif font-bold text-text-charcoal leading-tight">Food Name</h3>
+                        <p id="food-detail-category" class="text-xs text-text-charcoal/60 uppercase tracking-wider font-semibold mt-0.5">Category</p>
+                    </div>
+                </div>
+                
+                <div class="p-6 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-background-light/50 p-4 rounded-lg border border-primary/10 flex justify-between items-center">
+                            <div>
+                                <p class="text-xs text-text-charcoal/60 font-medium uppercase tracking-wider">Sodium</p>
+                                <p id="food-detail-sodium" class="text-2xl font-bold mt-1 text-text-charcoal">0 mg</p>
+                            </div>
+                            <span class="material-symbols-outlined text-primary/60 text-2xl">science</span>
+                        </div>
+                        <div class="bg-background-light/50 p-4 rounded-lg border border-primary/10 flex justify-between items-center">
+                            <div>
+                                <p class="text-xs text-text-charcoal/60 font-medium uppercase tracking-wider">Carbohydrate</p>
+                                <p id="food-detail-carbs" class="text-2xl font-bold mt-1 text-text-charcoal">0 g</p>
+                            </div>
+                            <span class="material-symbols-outlined text-primary/60 text-2xl">grain</span>
+                        </div>
+                    </div>
 
-				</div>
+                    <div>
+                        <p class="text-xs text-text-charcoal/50 uppercase tracking-wider font-bold mb-2 text-center sm:text-left">Health Screening Assessment</p>
+                        <div id="food-rating-box" class="w-full text-center py-4 px-6 rounded-xl font-bold text-white uppercase tracking-widest text-sm shadow-inner transition-colors duration-300">
+                            Status
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- 7_Surprise Collapsible Section -->
+<div id="7_surprise" class="mt-8">
+    <!-- Header with Toggle Button -->
+    <div class="flex flex-col sm:flex-row items-center justify-between p-6 bg-white dark:bg-background-dark/50 rounded-xl border border-primary/30 shadow-sm mb-4 gap-4">
+        <div>
+            <h2 class="text-2xl font-serif font-bold text-text-charcoal dark:text-background-light">Macro Ratio Card</h2>
+            <p class="text-sm text-text-charcoal/70 dark:text-background-light/70 mt-1">Download quick reference cards and recipe guides.</p>
+        </div>
+        <button id="toggle7SurpriseBtn" onclick="toggle7SurpriseContent()" 
+            class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-all shadow-sm shrink-0">
+            <span id="surprise7BtnText">Show</span>
+            <span id="surprise7BtnIcon" class="material-symbols-outlined text-lg transition-transform duration-300">expand_more</span>
+        </button>
+    </div>
+
+    <!-- Collapsible Content Wrapper -->
+    <div id="surprise7CollapsibleContent" class="hidden space-y-4">
+        
+        <!-- Item 1: Easy Recipes -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-sm gap-4">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-3xl">menu_book</span>
+                <div>
+                    <h3 class="text-base font-semibold text-text-charcoal dark:text-background-light">Easy Recipes</h3>
+                    <p class="text-xs text-text-charcoal/60 dark:text-background-light/60">Practical, quick, and healthy meal ideas (PDF)</p>
+                </div>
+            </div>
+            <a href="resources/Easy_Recipes.pdf" download="Easy_Recipes.pdf" 
+               class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary/90 transition-all shadow-sm shrink-0">
+                <span class="material-symbols-outlined text-base">download</span> Download
+            </a>
+        </div>
+
+        <!-- Item 2: Carb/Fat to Protein Ratio Card -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-sm gap-4">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-3xl">calculate</span>
+                <div>
+                    <h3 class="text-base font-semibold text-text-charcoal dark:text-background-light">Carb/Fat to Protein Ratio Card</h3>
+                    <p class="text-xs text-text-charcoal/60 dark:text-background-light/60">Quick macronutrient ratio reference sheet (PDF)</p>
+                </div>
+            </div>
+            <a href="resources/Carb_Fat_Protein_Ratio_Card.pdf" download="Carb_Fat_Protein_Ratio_Card.pdf" 
+               class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary/90 transition-all shadow-sm shrink-0">
+                <span class="material-symbols-outlined text-base">download</span> Download
+            </a>
+        </div>
+
+    </div>
+</div>
+</div>
 			</main>
 
 		</div>
