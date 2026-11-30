@@ -80,6 +80,10 @@ h1, h2, h3, h4, h5, h6 {
 		if (divId=='7Surprise') {
             show7Surprise();
         }
+		
+		if (divId == 'affirmations') {
+			showAffirmations();
+		}
 
         // Initialize the embedded food application data list
         initFoodApp();
@@ -261,6 +265,24 @@ h1, h2, h3, h4, h5, h6 {
 		toggle7SurpriseContent();
 		scrollToTop();
 	}
+	function showAffirmations() {
+		document.getElementById("mainPage").style.display = "none";
+		document.getElementById("philosophy").style.display = "none";
+		document.getElementById("services").style.display = "none";
+		document.getElementById("stories").style.display = "none";
+		document.getElementById("contact").style.display = "none";
+		document.getElementById("working").style.display = "none";
+		document.getElementById("aboutMe").style.display = "none";
+		document.getElementById("consultation").style.display = "none";
+		document.getElementById("forClients").style.display = "block";
+
+		var hamburger = document.getElementById("iconToggle");
+		hamburger.name = 'close';
+		toggleMenu(hamburger);
+
+		toggleAffirmationsContent();
+		scrollToTop();
+	}
 	function toggleMenu(hamburger) {
 	      const navMenu = document.getElementById('nav-menu');
 	      
@@ -298,6 +320,24 @@ function toggle7SurpriseContent() {
     const content = document.getElementById("surprise7CollapsibleContent");
     const btnText = document.getElementById("surprise7BtnText");
     const btnIcon = document.getElementById("surprise7BtnIcon");
+
+    const isHidden = content.classList.contains("hidden");
+
+    if (isHidden) {
+        content.classList.remove("hidden");
+        btnText.innerText = "Hide";
+        btnIcon.style.transform = "rotate(180deg)";
+    } else {
+        content.classList.add("hidden");
+        btnText.innerText = "Show";
+        btnIcon.style.transform = "rotate(0deg)";
+    }
+}
+
+function toggleAffirmationsContent() {
+    const content = document.getElementById("affirmationsCollapsibleContent");
+    const btnText = document.getElementById("affirmationsBtnText");
+    const btnIcon = document.getElementById("affirmationsBtnIcon");
 
     const isHidden = content.classList.contains("hidden");
 
@@ -664,7 +704,7 @@ function toggle7SurpriseContent() {
 											<div
 												class="flex items-center gap-3 text-sm text-text-light dark:text-text-dark">
 												<span class="material-symbols-outlined text-accent">check_circle</span>
-												<span>Weekly connect</span>
+												<span>Bi-Weekly connect</span>
 											</div>
 											<div
 												class="flex items-center gap-3 text-sm text-text-light dark:text-text-dark">
@@ -708,7 +748,7 @@ function toggle7SurpriseContent() {
 											<div
 												class="flex items-center gap-3 text-sm text-text-light dark:text-text-dark">
 												<span class="material-symbols-outlined text-accent">check_circle</span>
-												<span>Weekly connect</span>
+												<span>Bi-Weekly connect</span>
 											</div>
 										</div>
 										<button onclick="showConsultation()"
@@ -1449,6 +1489,115 @@ function toggle7SurpriseContent() {
                class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary/90 transition-all shadow-sm shrink-0">
                 <span class="material-symbols-outlined text-base">download</span> Download
             </a>
+        </div>
+
+    </div>
+</div>
+<!-- Sugar Craving Affirmations Collapsible Section -->
+<div id="sugar_affirmations" class="mt-8">
+    <!-- Header with Toggle Button -->
+    <div class="flex flex-col sm:flex-row items-center justify-between p-6 bg-white dark:bg-background-dark/50 rounded-xl border border-primary/30 shadow-sm mb-4 gap-4">
+        <div>
+            <h2 class="text-2xl font-serif font-bold text-text-charcoal dark:text-background-light">Sugar Craving Affirmations</h2>
+            <p class="text-sm text-text-charcoal/70 dark:text-background-light/70 mt-1">Daily mindset rules and affirmations to manage sweet urges.</p>
+        </div>
+        <button id="toggleAffirmationsBtn" onclick="toggleAffirmationsContent()" 
+            class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-all shadow-sm shrink-0">
+            <span id="affirmationsBtnText">Show</span>
+            <span id="affirmationsBtnIcon" class="material-symbols-outlined text-lg transition-transform duration-300">expand_more</span>
+        </button>
+    </div>
+
+    <!-- Collapsible Content Wrapper -->
+    <div id="affirmationsCollapsibleContent" class="hidden space-y-6">
+        
+        <!-- Rules to Practice These Affirmations -->
+        <div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-sm p-6 space-y-4">
+            <div class="flex items-center gap-2 border-b border-primary/20 pb-2">
+                <span class="material-symbols-outlined text-primary text-2xl">checklist</span>
+                <h3 class="text-lg font-serif font-bold text-text-charcoal dark:text-background-light">Rules to Practice These Affirmations</h3>
+            </div>
+
+            <div class="space-y-3">
+                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
+                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
+                        <strong class="text-text-charcoal dark:text-background-light">Pick the Right Timing:</strong> Practice right after waking up (first 10–15 minutes) and right before going to sleep. In these relaxed states, the subconscious mind absorbs new beliefs with less resistance.
+                    </p>
+                </div>
+
+                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
+                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
+                        <strong class="text-text-charcoal dark:text-background-light">Feel It, Don't Just Recite:</strong> Pair the words with the physical feeling of being calm, steady, and in control. The subconscious responds far more strongly to emotion than mechanical repetition.
+                    </p>
+                </div>
+
+                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
+                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
+                        <strong class="text-text-charcoal dark:text-background-light">Stick to 2–3 Daily:</strong> You do not need to say all 10 every day. Choose 2 or 3 that resonate most with you and repeat them consistently for at least 21–30 days.
+                    </p>
+                </div>
+
+                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
+                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
+                        <strong class="text-text-charcoal dark:text-background-light">Avoid Negative Framing:</strong> Do not say "I don't want sugar" or "I'm stopping my cravings." Focus directly on what you want—steady energy, real nourishment, and self-control.
+                    </p>
+                </div>
+
+                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
+                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
+                        <strong class="text-text-charcoal dark:text-background-light">Speak or Write Them:</strong> Say them softly while looking in the mirror, or write each chosen line 3–5 times in a notebook to strengthen recall and focus.
+                    </p>
+                </div>
+
+                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
+                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
+                        <strong class="text-text-charcoal dark:text-background-light">Use Them During Urges:</strong> When a sudden sweet urge hits, drink a glass of water, take two slow breaths, and repeat your chosen affirmation to interrupt the old habit loop.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Affirmations List -->
+        <div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-sm p-6 space-y-4">
+            <div class="flex items-center gap-2 border-b border-primary/20 pb-2">
+                <span class="material-symbols-outlined text-primary text-2xl">self_improvement</span>
+                <h3 class="text-lg font-serif font-bold text-text-charcoal dark:text-background-light">Affirmations</h3>
+            </div>
+
+            <div class="divide-y divide-primary/10">
+                <div class="py-3.5 flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
+                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Mera Blood Glucose hamesha steady rehta hai.</p>
+                </div>
+                <div class="py-3.5 flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
+                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Mere Pancreas ke health din ba din better hote ja rahi hai.</p>
+                </div>
+                <div class="py-3.5 flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
+                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Meri energy poora din steady, clear aur high rehti hai.</p>
+                </div>
+                <div class="py-3.5 flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
+                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Main jo bhi khata hoon, uska poora control mere haath mein hai.</p>
+                </div>
+                <div class="py-3.5 flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
+                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Main apni body ki asli bhookh ko samajhta hoon aur use real nutrition deta hoon.</p>
+                </div>
+                <div class="py-3.5 flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
+                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Har meal ke baad main calm, satisfied aur light feel karta hoon.</p>
+                </div>
+                <div class="py-3.5 flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
+                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Mera har meal meri strength long-term health ko build karta hai.</p>
+                </div>
+                <div class="py-3.5 flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
+                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Main apni body ki respect karta hoon aur use hamesha soch-samajh kar fuel deta hoon.</p>
+                </div>
+            </div>
         </div>
 
     </div>
