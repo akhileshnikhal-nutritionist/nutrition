@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-<title>Nutritionist &amp; Health Coach</title>
+<title>Nutritionist & Health Coach</title>
 <link
-	href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Playfair+Display:wght@700&amp;display=swap"
+	href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Playfair+Display:wght@700&display=swap"
 	rel="stylesheet" />
 <link
 	href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
@@ -63,6 +63,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "none";
+		document.getElementById("bmiCalculator").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'menu';
@@ -86,6 +87,9 @@ h1, h2, h3, h4, h5, h6 {
 		if (divId == 'affirmations') {
 			showAffirmations();
 		}
+		if (divId == 'bmiCalculator') {
+			showBmiCalculator();
+		}
 
         // Initialize the embedded food application data list
         initFoodApp();
@@ -101,6 +105,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "none";
+		document.getElementById("bmiCalculator").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -118,6 +123,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "none";
+		document.getElementById("bmiCalculator").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -135,6 +141,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "none";
+		document.getElementById("bmiCalculator").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -152,6 +159,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "none";
+		document.getElementById("bmiCalculator").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -169,6 +177,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "none";
+		document.getElementById("bmiCalculator").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -186,6 +195,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "none";
+		document.getElementById("bmiCalculator").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -204,6 +214,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "block";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "none";
+		document.getElementById("bmiCalculator").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -222,6 +233,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "block";
 		document.getElementById("forClients").style.display = "none";
+		document.getElementById("bmiCalculator").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -240,6 +252,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "block";
+		document.getElementById("bmiCalculator").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -259,6 +272,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "block";
+		document.getElementById("bmiCalculator").style.display = "none";
 		
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -278,6 +292,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "block";
+		document.getElementById("bmiCalculator").style.display = "none";
 
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -298,6 +313,7 @@ h1, h2, h3, h4, h5, h6 {
 		document.getElementById("aboutMe").style.display = "none";
 		document.getElementById("consultation").style.display = "none";
 		document.getElementById("forClients").style.display = "block";
+		document.getElementById("bmiCalculator").style.display = "none";
 
 		var hamburger = document.getElementById("iconToggle");
 		hamburger.name = 'close';
@@ -306,6 +322,31 @@ h1, h2, h3, h4, h5, h6 {
 		toggleAffirmationsContent();
 		scrollToTop();
 	}
+
+	function showBmiCalculator() {
+		document.getElementById("mainPage").style.display = "none";
+		document.getElementById("philosophy").style.display = "none";
+		document.getElementById("services").style.display = "none";
+		document.getElementById("stories").style.display = "none";
+		document.getElementById("contact").style.display = "none";
+		document.getElementById("working").style.display = "none";
+		document.getElementById("aboutMe").style.display = "none";
+		document.getElementById("consultation").style.display = "none";
+		document.getElementById("forClients").style.display = "none";
+		document.getElementById("bmiCalculator").style.display = "block";
+
+		var frame = document.getElementById("bmiCalculatorFrame");
+		if (frame && !frame.getAttribute("src")) {
+			frame.src = "resources/indian_metabolic_health_score_calculator.html";
+		}
+
+		var hamburger = document.getElementById("iconToggle");
+		hamburger.name = 'close';
+		toggleMenu(hamburger);
+
+		scrollToTop();
+	}
+
 	function toggleMenu(hamburger) {
 	      const navMenu = document.getElementById('nav-menu');
 	      
@@ -461,7 +502,7 @@ function toggleAffirmationsContent() {
 										onclick="showPhilosophy()">My Philosophy</button></li>
 								<li class="mx-4 my-6 md:my-0"><button
 										class="text-text-charcoal dark:text-background-light text-sm font-medium leading-normal hover:text-primary transition-colors"
-										onclick="showServices()">Services &amp; Pricing</button></li>
+										onclick="showServices()">Services & Pricing</button></li>
 								<li class="mx-4 my-6 md:my-0"><button
 										class="text-text-charcoal dark:text-background-light text-sm font-medium leading-normal hover:text-primary transition-colors"
 										onclick="showContact()">Contact</button></li>
@@ -663,7 +704,7 @@ function toggleAffirmationsContent() {
 							<div class="max-w-4xl mx-auto text-center">
 								<h1
 									class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-text-light dark:text-text-dark">Services
-									&amp; Pricing</h1>
+									& Pricing</h1>
 								<p
 									class="mt-4 text-lg text-text-light/80 dark:text-text-dark/80 max-w-2xl mx-auto">
 									Find the right path to your wellness journey. I offer a range
@@ -1187,7 +1228,7 @@ function toggleAffirmationsContent() {
 									<div class="bg-accent/20 rounded-lg p-8 md:p-12">
 										<h2
 											class="font-display text-2xl md:text-3xl font-bold text-text-color mb-6 text-center">What
-											to Expect &amp; Prerequisites</h2>
+											to Expect & Prerequisites</h2>
 										<div
 											class="max-w-2xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
 											<div class="flex flex-col items-center">
@@ -1228,670 +1269,3 @@ function toggleAffirmationsContent() {
 									</div>
 								</section>
 								<section>
-									<h2
-										class="font-display text-2xl md:text-3xl font-bold text-text-color mb-8 text-center">Scheduling
-										&amp; Communication</h2>
-									<div class="relative max-w-2xl mx-auto">
-										<div
-											class="absolute left-4 md:left-1/2 top-4 bottom-4 w-0.5 bg-primary/30"></div>
-										<div class="space-y-10">
-											<div class="relative flex items-start gap-6">
-												<div
-													class="absolute left-4 top-4 -translate-x-1/2 flex items-center justify-center size-8 bg-primary rounded-full text-white font-bold z-10">1</div>
-												<div class="pl-12 md:pl-0 md:w-1/2 md:text-right md:pr-12">
-													<h3 class="font-display text-xl font-bold text-text-color">Discovery
-														Call</h3>
-													<p class="text-text-color/80 mt-1">Book a free
-														15-minute brief call to understand the process.</p>
-												</div>
-												<div class="hidden md:block w-1/2"></div>
-											</div>
-											<div class="relative flex items-start gap-6">
-												<div
-													class="absolute left-4 top-4 -translate-x-1/2 flex items-center justify-center size-8 bg-primary rounded-full text-white font-bold z-10">2</div>
-												<div class="hidden md:block w-1/2"></div>
-												<div class="pl-12 md:pl-12 md:w-1/2">
-													<h3 class="font-display text-xl font-bold text-text-color">Book
-														Sessions</h3>
-													<p class="text-text-color/80 mt-1">Schedule weekly
-														sessions for daily plans or special plans for festivals,
-														travel etc.</p>
-												</div>
-											</div>
-											<div class="relative flex items-start gap-6">
-												<div
-													class="absolute left-4 top-4 -translate-x-1/2 flex items-center justify-center size-8 bg-primary rounded-full text-white font-bold z-10">3</div>
-												<div class="pl-12 md:pl-0 md:w-1/2 md:text-right md:pr-12">
-													<h3 class="font-display text-xl font-bold text-text-color">Ongoing
-														Support</h3>
-													<p class="text-text-color/80 mt-1">Receive support via
-														private messaging app between sessions.</p>
-												</div>
-												<div class="hidden md:block w-1/2"></div>
-											</div>
-										</div>
-									</div>
-								</section>
-								<div class="text-center pt-12">
-									<button onclick="showConsultation()"
-										class="flex mx-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-10 bg-primary text-white text-lg font-bold shadow-lg hover:bg-primary/90 transition-colors transform hover:scale-105">
-										<span>Ready to Begin? Book Your consultation now</span>
-									</button>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div id="aboutMe">
-					<div class="container mx-auto max-w-4xl px-6 py-16 sm:py-24">
-						<div class="flex flex-col items-center gap-12 lg:gap-16">
-							<section
-								class="flex w-full flex-col items-center gap-8 text-center">
-								<img class="h-40 w-40 rounded-full object-cover shadow-lg"
-									data-alt="Warm and professional portrait of Jane Doe, a nutritionist and health coach."
-									src="pic_aboutme.jpg" />
-								<div class="flex flex-col gap-2">
-									<h1
-										class="font-display text-4xl font-bold text-text-body sm:text-5xl lg:text-6xl">My
-										Journey to a Healthier You</h1>
-									<p class="mx-auto max-w-2xl text-lg text-text-body/80">Guiding
-										busy adults towards sustainable, practical wellness solutions
-										with a personal touch.</p>
-								</div>
-							</section>
-							<section class="w-full space-y-6">
-								<h2 class="font-display text-3xl font-bold text-text-body">The
-									"Why" Behind My Passion</h2>
-								<div
-									class="space-y-4 text-base leading-relaxed text-text-body/90">
-
-                                    <p>For throughout my life including my childhood I was fat. The love which your family gives is unmatched but when this love transfers into food, the only result you get is increased weight and obesity. And I received a lot of love. Cut to college and then into corporate world life just went on. For years, I navigated the corporate world, believing that "busy" was a badge of honour. Long hours and high stress were my normal, that being obese was my normal and my health paid the price. I was constantly lethargic, having sweets whenever felt like, and my diet consisted of majorly carbohydrates. It wasn't until a health scare forced me to re-evaluate everything that I discovered the transformative power of nutrition.</p>
-
-                                    <p>That personal crisis became my greatest teacher. It ignited a passion within me to understand the profound connection between food, mind, and body. I dove headfirst into studying nutritional science completing my certification, just to heal myself and in the journey, I found out that we are constantly living a lie which is rooted deep within us, the lie which huge companies made us believe, the lie which unfortunately came from our previous generation. It was a tough journey for me to scientifically correct everything and apply on myself, but the results were just unbelievable. </p>
-
-                                    <p>Whenever I see people having huge bellies and having incorrect food habits, I fear for them that diseases are bound to arrive at their door step soon. And from this fear I decided to help people reclaim their own health and share knowledge which I have learnt and experienced in my journey so that they can live a healthy and a happy life.</p>
-
-                                    <p>This isn't just a career for me, it's a calling born from my own story of transformation.</p>
-								</div>
-							</section>
-							<section class="w-full space-y-6">
-								<h2 class="font-display text-3xl font-bold text-text-body">My
-									Philosophy: Wellness Without the Overwhelm</h2>
-								<blockquote
-									class="relative border-l-4 border-secondary-accent bg-secondary-accent/20 p-6 italic text-text-body/90">
-									<p class="mb-2">"True health isn't about restriction or perfection. It's about building sustainable habits and a temperament that will nourish your body without you pushing hard on yourself."</p>
-									<cite class="font-sans text-sm font-medium not-italic">-
-										Jane Doe</cite>
-								</blockquote>
-								<p class="text-base leading-relaxed text-text-body/90">I
-									believe in a balanced, evidence-based approach. We won't be
-									counting every calorie or giving a strict diet to follow.
-									Instead, we'll work together to build a personalized plan that
-									rhonous your unique lifestyle, preferences, and goals. My focus
-									is on education and empowerment, giving you the tools to make
-									intuitive, informed choices that last a lifetime.</p>
-							</section>
-							<section class="w-full space-y-6">
-								<h2 class="font-display text-3xl font-bold text-text-body">Credentials
-									&amp; Education</h2>
-								<ul class="list-disc space-y-2 pl-5 text-base text-text-body/90">
-									<li><strong>Certified Performance Nutritionist</strong>
-										- K11 School of Fitness Sciences</li>
-								</ul>
-							</section>
-							<section
-								class="w-full rounded-xl bg-primary/20 p-8 text-center sm:p-12">
-								<div class="flex flex-col items-center gap-4">
-									<h3 class="font-display text-3xl font-bold text-text-body">Ready
-										to Start Your Journey?</h3>
-									<p class="max-w-xl text-text-body/80">Let's work together
-										to build a healthier, more vibrant you. Take the first step
-										today.</p>
-									<button onclick="showConsultation()"
-										class="mt-4 min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary px-8 py-3.5 text-base font-bold text-white shadow-lg transition-transform hover:scale-105">
-										<span>Book a Consultation Now</span>
-									</button>
-								</div>
-							</section>
-						</div>
-					</div>
-				</div>
-				<div id="consultation"
-					class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-					<div class="py-16 sm:py-24">
-						<div class="max-w-4xl mx-auto">
-
-							<div
-								class="layout-content-container flex w-full max-w-4xl flex-col gap-8">
-								<div class="flex flex-col gap-3 text-center">
-									<h1
-										class="font-display text-4xl md:text-5xl font-bold text-text-color tracking-tight leading-tight">Book
-										Your Consultation</h1>
-									<p
-										class="mx-auto max-w-2xl text-base leading-relaxed text-brand-charcoal/80">Welcome!
-										Please fill out the form below to schedule your discovery
-										call. I look forward to connecting with you and discussing
-										your wellness goals.</p>
-								</div>
-								<p class="text-center text-sm text-brand-charcoal/60">Please
-									note: The form below is an interactive scheduling tool. It may
-									take a moment to load.</p>
-								<div
-									class="relative w-full overflow-hidden rounded-xl bg-brand-powder-blue/20"
-									style="min-height: 700px">
-									<div
-										class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-brand-cream">
-										<div
-											class="h-8 w-8 animate-spin rounded-full border-4 border-brand-sage border-t-transparent"></div>
-										<p class="text-sm text-brand-charcoal/70">Loading
-											scheduling options...</p>
-									</div>
-									<iframe class="relative z-10 w-full" frameborder="0"
-										height="1700" marginheight="0" marginwidth="0"
-										src="https://docs.google.com/forms/d/e/1FAIpQLScPThM9qpNXl2ixHP3BkTZaDzGiwD9ZnAQBsvd4-WPz0LEMEQ/viewform?embedded=true"
-										style="min-height: 1700px" width="100%">Loading…</iframe>
-								</div>
-								<div
-									class="flex flex-col items-center gap-4 rounded-lg border border-brand-sage/20 bg-white p-6 text-center">
-									<p class="text-base text-brand-charcoal/80">Have questions
-										before booking? Check out the FAQ page for more information or
-										get in touch directly.</p>
-									<div class="flex flex-wrap justify-center gap-4">
-										<button
-											class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-6 bg-brand-sage/10 text-brand-sage text-sm font-bold tracking-wide transition-colors hover:bg-brand-sage/20">
-											<span class="truncate">Read FAQs</span>
-										</button>
-										<button
-											class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-6 bg-brand-sage text-brand-cream text-sm font-bold tracking-wide transition-colors hover:bg-opacity-90">
-											<span class="truncate">Contact Me</span>
-										</button>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- Integrated Food Insights View Container -->
-				<!-- Integrated Food Insights View Container -->
-<div id="forClients" class="px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto py-12" style="display:none;">
-    <div id="2_Surprise">
-    <!-- Collapsible Trigger Card -->
-    <div class="flex flex-col sm:flex-row items-center justify-between p-6 bg-white dark:bg-background-dark/50 rounded-xl border border-primary/30 shadow-sm mb-6 gap-4">
-        <div>
-            <h2 class="text-2xl font-serif font-bold text-text-charcoal dark:text-background-light">Sodium-Carb Database</h2>
-            <p class="text-sm text-text-charcoal/70 dark:text-background-light/70 mt-1">Screen common foods against custom dietary thresholds.</p>
-        </div>
-        <button id="toggleClientsBtn" onclick="toggleForClientsContent()" 
-            class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-all shadow-sm shrink-0">
-            <span id="clientsBtnText">Show</span>
-            <span id="clientsBtnIcon" class="material-symbols-outlined text-lg transition-transform duration-300">expand_more</span>
-        </button>
-    </div>
-
-    <!-- Collapsible Content Wrapper (Hidden by default) -->
-    <div id="clientsCollapsibleContent" class="hidden space-y-8">
-        
-        <!-- Inner App Food Home View Layout -->
-        <div id="food-home-view" class="space-y-8">
-            <div id="food-categories-container" class="space-y-6">
-                <!-- Populated via Javascript initialization scripts -->
-            </div>
-        </div>
-
-        <!-- Inner App Food Detail View Layout -->
-        <div id="food-detail-view" class="hidden space-y-6">
-            <button onclick="showFoodHomeView()" class="inline-flex items-center gap-2 px-5 py-2 bg-white border border-primary/40 hover:bg-gray-50 text-text-charcoal rounded-lg shadow-sm font-medium transition-all transform active:scale-95 text-sm">
-                <span class="material-symbols-outlined text-sm">arrow_back</span> Back to Items
-            </button>
-            
-            <div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-lg overflow-hidden">
-                <div class="w-full h-48 sm:h-56 bg-gradient-to-br from-secondary/40 to-primary/20 flex flex-col items-center justify-center text-primary relative">
-                    <span class="material-symbols-outlined text-6xl opacity-75">local_dining</span>
-                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-lg shadow-sm">
-                        <h3 id="food-detail-name" class="text-xl font-serif font-bold text-text-charcoal leading-tight">Food Name</h3>
-                        <p id="food-detail-category" class="text-xs text-text-charcoal/60 uppercase tracking-wider font-semibold mt-0.5">Category</p>
-                    </div>
-                </div>
-                
-                <div class="p-6 space-y-6">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="bg-background-light/50 p-4 rounded-lg border border-primary/10 flex justify-between items-center">
-                            <div>
-                                <p class="text-xs text-text-charcoal/60 font-medium uppercase tracking-wider">Sodium</p>
-                                <p id="food-detail-sodium" class="text-2xl font-bold mt-1 text-text-charcoal">0 mg</p>
-                            </div>
-                            <span class="material-symbols-outlined text-primary/60 text-2xl">science</span>
-                        </div>
-                        <div class="bg-background-light/50 p-4 rounded-lg border border-primary/10 flex justify-between items-center">
-                            <div>
-                                <p class="text-xs text-text-charcoal/60 font-medium uppercase tracking-wider">Carbohydrate</p>
-                                <p id="food-detail-carbs" class="text-2xl font-bold mt-1 text-text-charcoal">0 g</p>
-                            </div>
-                            <span class="material-symbols-outlined text-primary/60 text-2xl">grain</span>
-                        </div>
-                    </div>
-
-                    <div>
-                        <p class="text-xs text-text-charcoal/50 uppercase tracking-wider font-bold mb-2 text-center sm:text-left">Health Screening Assessment</p>
-                        <div id="food-rating-box" class="w-full text-center py-4 px-6 rounded-xl font-bold text-white uppercase tracking-widest text-sm shadow-inner transition-colors duration-300">
-                            Status
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
-<!-- 7_Surprise Collapsible Section -->
-<div id="7_surprise" class="mt-8">
-    <!-- Header with Toggle Button -->
-    <div class="flex flex-col sm:flex-row items-center justify-between p-6 bg-white dark:bg-background-dark/50 rounded-xl border border-primary/30 shadow-sm mb-4 gap-4">
-        <div>
-            <h2 class="text-2xl font-serif font-bold text-text-charcoal dark:text-background-light">Macro Ratio Card</h2>
-            <p class="text-sm text-text-charcoal/70 dark:text-background-light/70 mt-1">Download quick reference cards and recipe guides.</p>
-        </div>
-        <button id="toggle7SurpriseBtn" onclick="toggle7SurpriseContent()" 
-            class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-all shadow-sm shrink-0">
-            <span id="surprise7BtnText">Show</span>
-            <span id="surprise7BtnIcon" class="material-symbols-outlined text-lg transition-transform duration-300">expand_more</span>
-        </button>
-    </div>
-
-    <!-- Collapsible Content Wrapper -->
-    <div id="surprise7CollapsibleContent" class="hidden space-y-4">
-        
-        <!-- Item 1: Easy Recipes -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-sm gap-4">
-            <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-primary text-3xl">menu_book</span>
-                <div>
-                    <h3 class="text-base font-semibold text-text-charcoal dark:text-background-light">Easy Recipes</h3>
-                    <p class="text-xs text-text-charcoal/60 dark:text-background-light/60">Practical, quick, and healthy meal ideas (PDF)</p>
-                </div>
-            </div>
-            <a href="resources/Easy_Recipes.pdf" download="Easy_Recipes.pdf" 
-               class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary/90 transition-all shadow-sm shrink-0">
-                <span class="material-symbols-outlined text-base">download</span> Download
-            </a>
-        </div>
-
-        <!-- Item 2: Carb/Fat to Protein Ratio Card -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-sm gap-4">
-            <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-primary text-3xl">calculate</span>
-                <div>
-                    <h3 class="text-base font-semibold text-text-charcoal dark:text-background-light">Carb/Fat to Protein Ratio Card</h3>
-                    <p class="text-xs text-text-charcoal/60 dark:text-background-light/60">Quick macronutrient ratio reference sheet (PDF)</p>
-                </div>
-            </div>
-            <a href="resources/Carb_Fat_Protein_Ratio_Card.pdf" download="Carb_Fat_Protein_Ratio_Card.pdf" 
-               class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary/90 transition-all shadow-sm shrink-0">
-                <span class="material-symbols-outlined text-base">download</span> Download
-            </a>
-        </div>
-
-    </div>
-</div>
-
-<!-- 10_Surprise Collapsible Section -->
-<div id="10_surprise" class="mt-8">
-    <!-- Header with Toggle Button -->
-    <div class="flex flex-col sm:flex-row items-center justify-between p-6 bg-white dark:bg-background-dark/50 rounded-xl border border-primary/30 shadow-sm mb-4 gap-4">
-        <div>
-            <h2 class="text-2xl font-serif font-bold text-text-charcoal dark:text-background-light">Fat Loss Morning Routine</h2>
-            <p class="text-sm text-text-charcoal/70 dark:text-background-light/70 mt-1">Download your step-by-step morning routine guide.</p>
-        </div>
-        <button id="toggle10SurpriseBtn" onclick="toggle10SurpriseContent()" 
-            class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-all shadow-sm shrink-0">
-            <span id="surprise10BtnText">Show</span>
-            <span id="surprise10BtnIcon" class="material-symbols-outlined text-lg transition-transform duration-300">expand_more</span>
-        </button>
-    </div>
-
-    <!-- Collapsible Content Wrapper -->
-    <div id="surprise10CollapsibleContent" class="hidden space-y-4">
-        
-        <!-- Item: Fat Loss Morning Routine PDF -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-sm gap-4">
-            <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-primary text-3xl">wb_sunny</span>
-                <div>
-                    <h3 class="text-base font-semibold text-text-charcoal dark:text-background-light">Fat Loss Morning Routine</h3>
-                    <p class="text-xs text-text-charcoal/60 dark:text-background-light/60">Practical morning habits guide for sustainable fat loss (PDF)</p>
-                </div>
-            </div>
-            <a href="resources/Fat_Loss_Morning_Routine.pdf" download="Fat_Loss_Morning_Routine.pdf" 
-               class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary/90 transition-all shadow-sm shrink-0">
-                <span class="material-symbols-outlined text-base">download</span> Download
-            </a>
-        </div>
-
-    </div>
-</div>
-<!-- Sugar Craving Affirmations Collapsible Section -->
-<div id="sugar_affirmations" class="mt-8">
-    <!-- Header with Toggle Button -->
-    <div class="flex flex-col sm:flex-row items-center justify-between p-6 bg-white dark:bg-background-dark/50 rounded-xl border border-primary/30 shadow-sm mb-4 gap-4">
-        <div>
-            <h2 class="text-2xl font-serif font-bold text-text-charcoal dark:text-background-light">Sugar Craving Affirmations</h2>
-            <p class="text-sm text-text-charcoal/70 dark:text-background-light/70 mt-1">Daily mindset rules and affirmations to manage sweet urges.</p>
-        </div>
-        <button id="toggleAffirmationsBtn" onclick="toggleAffirmationsContent()" 
-            class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-all shadow-sm shrink-0">
-            <span id="affirmationsBtnText">Show</span>
-            <span id="affirmationsBtnIcon" class="material-symbols-outlined text-lg transition-transform duration-300">expand_more</span>
-        </button>
-    </div>
-
-    <!-- Collapsible Content Wrapper -->
-    <div id="affirmationsCollapsibleContent" class="hidden space-y-6">
-        
-        <!-- Rules to Practice These Affirmations -->
-        <div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-sm p-6 space-y-4">
-            <div class="flex items-center gap-2 border-b border-primary/20 pb-2">
-                <span class="material-symbols-outlined text-primary text-2xl">checklist</span>
-                <h3 class="text-lg font-serif font-bold text-text-charcoal dark:text-background-light">Rules to Practice These Affirmations</h3>
-            </div>
-
-            <div class="space-y-3">
-                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
-                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
-                        <strong class="text-text-charcoal dark:text-background-light">Pick the Right Timing:</strong> Practice right after waking up (first 10–15 minutes) and right before going to sleep. In these relaxed states, the subconscious mind absorbs new beliefs with less resistance.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
-                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
-                        <strong class="text-text-charcoal dark:text-background-light">Feel It, Don't Just Recite:</strong> Pair the words with the physical feeling of being calm, steady, and in control. The subconscious responds far more strongly to emotion than mechanical repetition.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
-                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
-                        <strong class="text-text-charcoal dark:text-background-light">Stick to 2–3 Daily:</strong> You do not need to say all 10 every day. Choose 2 or 3 that resonate most with you and repeat them consistently for at least 21–30 days.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
-                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
-                        <strong class="text-text-charcoal dark:text-background-light">Avoid Negative Framing:</strong> Do not say "I don't want sugar" or "I'm stopping my cravings." Focus directly on what you want—steady energy, real nourishment, and self-control.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
-                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
-                        <strong class="text-text-charcoal dark:text-background-light">Speak or Write Them:</strong> Say them softly while looking in the mirror, or write each chosen line 3–5 times in a notebook to strengthen recall and focus.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-background-light/50 dark:bg-background-dark/50 rounded-lg border border-primary/10">
-                    <p class="text-sm text-text-charcoal dark:text-background-light/90 leading-relaxed">
-                        <strong class="text-text-charcoal dark:text-background-light">Use Them During Urges:</strong> When a sudden sweet urge hits, drink a glass of water, take two slow breaths, and repeat your chosen affirmation to interrupt the old habit loop.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Affirmations List -->
-        <div class="bg-white dark:bg-background-dark/40 rounded-xl border border-primary/20 shadow-sm p-6 space-y-4">
-            <div class="flex items-center gap-2 border-b border-primary/20 pb-2">
-                <span class="material-symbols-outlined text-primary text-2xl">self_improvement</span>
-                <h3 class="text-lg font-serif font-bold text-text-charcoal dark:text-background-light">Affirmations</h3>
-            </div>
-
-            <div class="divide-y divide-primary/10">
-                <div class="py-3.5 flex items-start gap-3">
-                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
-                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Mera Blood Glucose hamesha steady rehta hai.</p>
-                </div>
-                <div class="py-3.5 flex items-start gap-3">
-                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
-                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Mere Pancreas ke health din ba din better hote ja rahi hai.</p>
-                </div>
-                <div class="py-3.5 flex items-start gap-3">
-                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
-                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Meri energy poora din steady, clear aur high rehti hai.</p>
-                </div>
-                <div class="py-3.5 flex items-start gap-3">
-                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
-                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Main jo bhi khata hoon, uska poora control mere haath mein hai.</p>
-                </div>
-                <div class="py-3.5 flex items-start gap-3">
-                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
-                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Main apni body ki asli bhookh ko samajhta hoon aur use real nutrition deta hoon.</p>
-                </div>
-                <div class="py-3.5 flex items-start gap-3">
-                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
-                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Har meal ke baad main calm, satisfied aur light feel karta hoon.</p>
-                </div>
-                <div class="py-3.5 flex items-start gap-3">
-                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
-                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Mera har meal meri strength long-term health ko build karta hai.</p>
-                </div>
-                <div class="py-3.5 flex items-start gap-3">
-                    <span class="material-symbols-outlined text-primary text-lg mt-0.5 shrink-0">check_circle</span>
-                    <p class="text-sm font-medium text-text-charcoal dark:text-background-light leading-relaxed">Main apni body ki respect karta hoon aur use hamesha soch-samajh kar fuel deta hoon.</p>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
-</div>
-			</main>
-
-		</div>
-	</div>
-
-	<!-- Nutritional Application Backend Framework Scripts -->
-	<script>
-		const foodDatabase = [
-	// Home-Cooked Staples & Breads
-	{ name: "Aloo Gobi (Home-style)", sodium: 290, carbs: 15.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Aloo Paratha (with shallow fry)", sodium: 380, carbs: 42.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Bajra Roti (Pearl Millet)", sodium: 150, carbs: 62.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Bhindi Masala (Okra)", sodium: 240, carbs: 9.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Curd Rice", sodium: 210, carbs: 18.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Jowar Roti (Sorghum)", sodium: 140, carbs: 68.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Khichdi (Rice & Moong Dal)", sodium: 220, carbs: 22.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Mixed Vegetable Sabzi (Dry)", sodium: 250, carbs: 10.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Phulka (without oil/ghee)", sodium: 110, carbs: 48.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Plain Boiled Brown Rice", sodium: 4, carbs: 25.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Plain Boiled White Rice", sodium: 5, carbs: 28.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Plain Dal Tadka (Arhar/Toor)", sodium: 280, carbs: 12.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Plain Paratha (Home-style)", sodium: 260, carbs: 46.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Plain Roti / Chapati (Whole Wheat)", sodium: 120, carbs: 45.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Poha (Flattened rice with veggies)", sodium: 340, carbs: 26.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Poori (Deep Fried wheat bread)", sodium: 310, carbs: 50.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Ragi Roti (Finger Millet)", sodium: 160, carbs: 65.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Rasam", sodium: 420, carbs: 4.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Sambar", sodium: 390, carbs: 8.0, category: "Home-Cooked Staples & Breads" },
-	{ name: "Upma (Semolina/Suji porridge)", sodium: 320, carbs: 21.0, category: "Home-Cooked Staples & Breads" },
-
-	// Restaurant & Dhaba Prep
-	{ name: "Bhatura (Deep-fried bread)", sodium: 410, carbs: 52.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Butter Chicken", sodium: 680, carbs: 7.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Butter Naan", sodium: 460, carbs: 48.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Butter Paneer Masala", sodium: 640, carbs: 8.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Chicken Biryani", sodium: 510, carbs: 28.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Chicken Tikka Masala", sodium: 630, carbs: 8.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Chole Bhature (Chole curry portion)", sodium: 590, carbs: 18.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Dal Makhani", sodium: 520, carbs: 14.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Garlic Naan", sodium: 480, carbs: 50.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Kadai Paneer", sodium: 610, carbs: 9.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Malai Kofta", sodium: 620, carbs: 16.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Palak Paneer", sodium: 490, carbs: 6.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Paneer Tikka (Dry starter)", sodium: 580, carbs: 6.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Tandoori Roti", sodium: 320, carbs: 46.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Veg Biryani", sodium: 480, carbs: 32.0, category: "Restaurant & Dhaba Prep" },
-	{ name: "Veg Korma", sodium: 450, carbs: 11.0, category: "Restaurant & Dhaba Prep" },
-
-	// Street Food & Snacks
-	{ name: "Aloo Tikki Chat", sodium: 690, carbs: 28.0, category: "Street Food & Snacks" },
-	{ name: "Bhel Puri", sodium: 780, carbs: 58.0, category: "Street Food & Snacks" },
-	{ name: "Dahi Vada / Dahi Bhalla", sodium: 490, carbs: 19.0, category: "Street Food & Snacks" },
-	{ name: "Dhokla (Khaman)", sodium: 680, carbs: 22.0, category: "Street Food & Snacks" },
-	{ name: "Idli (Steamed rice cake)", sodium: 180, carbs: 28.0, category: "Street Food & Snacks" },
-	{ name: "Kachori (Pyaaz/Khasta)", sodium: 560, carbs: 44.0, category: "Street Food & Snacks" },
-	{ name: "Khandvi", sodium: 520, carbs: 16.0, category: "Street Food & Snacks" },
-	{ name: "Masala Dosa (with potato filling)", sodium: 390, carbs: 29.0, category: "Street Food & Snacks" },
-	{ name: "Medu Vada", sodium: 410, carbs: 25.0, category: "Street Food & Snacks" },
-	{ name: "Mysore Masala Dosa", sodium: 460, carbs: 31.0, category: "Street Food & Snacks" },
-	{ name: "Pani Puri/Golgappa (with water)", sodium: 820, carbs: 24.0, category: "Street Food & Snacks" },
-	{ name: "Pav Bhaji (Bhaji portion)", sodium: 620, carbs: 14.0, category: "Street Food & Snacks" },
-	{ name: "Samosa (Potato filling)", sodium: 480, carbs: 38.0, category: "Street Food & Snacks" },
-	{ name: "Vada Pav", sodium: 540, carbs: 40.0, category: "Street Food & Snacks" },
-
-	// Indo-Chinese & Fast Food
-	{ name: "Chilli Chicken", sodium: 960, carbs: 11.0, category: "Indo-Chinese & Fast Food" },
-	{ name: "Chilli Paneer (Dry)", sodium: 890, carbs: 12.0, category: "Indo-Chinese & Fast Food" },
-	{ name: "Fried Momos (Veg)", sodium: 460, carbs: 28.0, category: "Indo-Chinese & Fast Food" },
-	{ name: "Manchow Soup", sodium: 810, carbs: 8.0, category: "Indo-Chinese & Fast Food" },
-	{ name: "Momos (Steamed Veg)", sodium: 420, carbs: 26.0, category: "Indo-Chinese & Fast Food" },
-	{ name: "Spring Rolls (Veg)", sodium: 550, carbs: 30.0, category: "Indo-Chinese & Fast Food" },
-	{ name: "Veg Fried Rice", sodium: 780, carbs: 36.0, category: "Indo-Chinese & Fast Food" },
-	{ name: "Veg Hakka Noodles", sodium: 850, carbs: 34.0, category: "Indo-Chinese & Fast Food" },
-	{ name: "Veg Manchurian (Gravy)", sodium: 920, carbs: 15.0, category: "Indo-Chinese & Fast Food" },
-
-	// Packaged Snacks & Namkeens
-	{ name: "Aloo Bhujia", sodium: 820, carbs: 42.0, category: "Packaged Snacks & Namkeens" },
-	{ name: "Glucose Biscuits (e.g., Parle-G)", sodium: 310, carbs: 77.0, category: "Packaged Snacks & Namkeens" },
-	{ name: "Masala Peanuts", sodium: 680, carbs: 22.0, category: "Packaged Snacks & Namkeens" },
-	{ name: "Masala Potato Chips", sodium: 780, carbs: 50.0, category: "Packaged Snacks & Namkeens" },
-	{ name: "Moong Dal Snacking (Salted)", sodium: 740, carbs: 46.0, category: "Packaged Snacks & Namkeens" },
-	{ name: "Murukku / Chakli", sodium: 610, carbs: 56.0, category: "Packaged Snacks & Namkeens" },
-	{ name: "Potato Chips (Salted classic)", sodium: 530, carbs: 52.0, category: "Packaged Snacks & Namkeens" },
-	{ name: "Roasted Chana (Salted)", sodium: 580, carbs: 58.0, category: "Packaged Snacks & Namkeens" },
-	{ name: "Salted Biscuits (e.g., Monaco)", sodium: 980, carbs: 62.0, category: "Packaged Snacks & Namkeens" },
-	{ name: "Soan Papdi", sodium: 45, carbs: 64.0, category: "Packaged Snacks & Namkeens" },
-
-	// Instant Foods & Ready-to-Eat
-	{ name: "Instant Masala Noodles (Cooked)", sodium: 380, carbs: 22.0, category: "Instant Foods & Ready-to-Eat" },
-	{ name: "Instant Masala Noodles (Dry Pack)", sodium: 1250, carbs: 63.0, category: "Instant Foods & Ready-to-Eat" },
-	{ name: "Instant Poha Mix (Dry)", sodium: 890, carbs: 72.0, category: "Instant Foods & Ready-to-Eat" },
-	{ name: "Instant Tomato Soup (Prepared)", sodium: 360, carbs: 7.0, category: "Instant Foods & Ready-to-Eat" },
-	{ name: "Instant Upma Mix (Dry)", sodium: 940, carbs: 68.0, category: "Instant Foods & Ready-to-Eat" },
-	{ name: "Ready-to-Eat Dal Makhani (Packaged)", sodium: 490, carbs: 12.0, category: "Instant Foods & Ready-to-Eat" },
-	{ name: "Ready-to-Eat Pav Bhaji (Packaged)", sodium: 580, carbs: 16.0, category: "Instant Foods & Ready-to-Eat" },
-
-	// Pickles & Condiments
-	{ name: "Coconut Chutney", sodium: 340, carbs: 8.0, category: "Pickles & Condiments" },
-	{ name: "Garlic Chutney (Dry)", sodium: 1450, carbs: 28.0, category: "Pickles & Condiments" },
-	{ name: "Green Chilli Pickle", sodium: 3800, carbs: 8.0, category: "Pickles & Condiments" },
-	{ name: "Lime Pickle (Salt/Spiced)", sodium: 4600, carbs: 14.0, category: "Pickles & Condiments" },
-	{ name: "Mango Pickle (Oil-based)", sodium: 4200, carbs: 12.0, category: "Pickles & Condiments" },
-	{ name: "Mint-Coriander Chutney (Green)", sodium: 720, carbs: 6.0, category: "Pickles & Condiments" },
-	{ name: "Mixed Vegetable Pickle", sodium: 410, carbs: 11.0, category: "Pickles & Condiments" },
-	{ name: "Tamarind Chutney (Imli sweet)", sodium: 480, carbs: 62.0, category: "Pickles & Condiments" },
-	{ name: "Tomato Ketchup", sodium: 910, carbs: 26.0, category: "Pickles & Condiments" },
-
-	// Desserts & Dairy
-	{ name: "Chaas (Buttermilk with salt)", sodium: 280, carbs: 3.5, category: "Desserts & Dairy" },
-	{ name: "Chocolate Ice Cream", sodium: 60, carbs: 25.0, category: "Desserts & Dairy" },
-	{ name: "Gajar Ka Halwa", sodium: 65, carbs: 34.0, category: "Desserts & Dairy" },
-	{ name: "Gulab Jamun (with syrup)", sodium: 90, carbs: 66.0, category: "Desserts & Dairy" },
-	{ name: "Jalebi", sodium: 120, carbs: 70.0, category: "Desserts & Dairy" },
-	{ name: "Kheer (Rice Pudding)", sodium: 55, carbs: 22.0, category: "Desserts & Dairy" },
-	{ name: "Kulfi (Pista/Badam)", sodium: 85, carbs: 32.0, category: "Desserts & Dairy" },
-	{ name: "Mishti Doi", sodium: 60, carbs: 24.0, category: "Desserts & Dairy" },
-	{ name: "Paneer (Raw/Fresh)", sodium: 25, carbs: 3.5, category: "Desserts & Dairy" },
-	{ name: "Plain Curd/ Dahi", sodium: 40, carbs: 4.5, category: "Desserts & Dairy" },
-	{ name: "Rasgulla (with syrup)", sodium: 45, carbs: 48.0, category: "Desserts & Dairy" },
-	{ name: "Salted Lassi", sodium: 220, carbs: 4.0, category: "Desserts & Dairy" },
-	{ name: "Shrikhand", sodium: 50, carbs: 42.0, category: "Desserts & Dairy" },
-	{ name: "Sweet Lassi", sodium: 45, carbs: 15.0, category: "Desserts & Dairy" }
-];
-
-		function groupByCategory(data) {
-			return data.reduce((groups, item) => {
-				if (!groups[item.category]) {
-					groups[item.category] = [];
-				}
-				groups[item.category].push(item);
-				return groups;
-			}, {});
-		}
-
-		function evaluateHealthRating(sodium, carbs) {
-			if (sodium < 320) {
-				if (carbs < 20) {
-					return { text: "Approved", class: "bg-emerald-600 border border-emerald-700" };
-				} else if (carbs >= 20 && carbs <= 30) {
-					return { text: "Less Quantity Only", class: "bg-amber-500 border border-amber-600" };
-				} else {
-					return { text: "Harmful", class: "bg-red-600 border border-red-700" };
-				}
-			} else if (sodium >= 320 && sodium <= 500) {
-				if (carbs < 20) {
-					return { text: "Less quantity only", class: "bg-amber-500 border border-amber-600" };
-				} else {
-					return { text: "Harmful", class: "bg-red-600 border border-red-700" };
-				}
-			} else {
-				return { text: "Harmful", class: "bg-red-600 border border-red-700" };
-			}
-		}
-
-		function initFoodApp() {
-			const container = document.getElementById("food-categories-container");
-			const groupedData = groupByCategory(foodDatabase);
-
-			for (const category in groupedData) {
-				const section = document.createElement("div");
-				section.className = "space-y-3";
-
-				const title = document.createElement("h3");
-				title.className = "text-lg font-serif font-bold text-text-charcoal/90 border-b border-primary/20 pb-1 mt-4";
-				title.innerText = category;
-				section.appendChild(title);
-
-				const list = document.createElement("div");
-				list.className = "bg-white dark:bg-background-dark/30 rounded-xl border border-primary/20 shadow-sm divide-y divide-primary/10 overflow-hidden";
-
-				groupedData[category].forEach(item => {
-					const row = document.createElement("div");
-					row.className = "flex justify-between items-center px-4 py-3.5 hover:bg-background-light/40 cursor-pointer transition-colors group";
-					row.onclick = () => showFoodDetailView(item);
-					
-					row.innerHTML = `
-						<span class="text-sm font-medium text-text-charcoal group-hover:translate-x-0.5 transition-transform">
-							${item.name}
-						</span>
-						<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform text-lg">
-							chevron_right
-						</span>
-					`;
-					list.appendChild(row);
-				});
-
-				section.appendChild(list);
-				container.appendChild(section);
-			}
-		}
-
-		function showFoodDetailView(item) {
-			document.getElementById("food-home-view").classList.add("hidden");
-			document.getElementById("food-detail-view").classList.remove("hidden");
-			window.scrollTo({ top: 0, behavior: 'smooth' });
-
-			document.getElementById("food-detail-name").innerText = item.name;
-			document.getElementById("food-detail-category").innerText = item.category;
-			document.getElementById("food-detail-sodium").innerText = `${item.sodium} mg`;
-			document.getElementById("food-detail-carbs").innerText = `${item.carbs} g`;
-
-			const rating = evaluateHealthRating(item.sodium, item.carbs);
-			const box = document.getElementById("food-rating-box");
-			box.innerText = rating.text;
-			box.className = `w-full text-center py-4 px-6 rounded-xl font-bold text-white uppercase tracking-widest transition-all ${rating.class}`;
-		}
-
-		function showFoodHomeView() {
-			document.getElementById("food-detail-view").classList.add("hidden");
-			document.getElementById("food-home-view").classList.remove("hidden");
-			window.scrollTo({ top: 0, behavior: 'smooth' });
-		}
-	</script>
-</body>
-</html>
