@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Metabolic Health Score Calculator (100-Point System)</title>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0f172a',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbar for horizontal snap pill bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom Radio Card Styling */
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 44px;
+    }
+    .option-card:hover {
+      border-color: #94a3b8;
+      background-color: #f8fafc;
+    }
+    .option-input:checked + .option-card {
+      border-color: #0f172a;
+      background-color: #f1f5f9;
+      box-shadow: 0 0 0 1px #0f172a, 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+    }
+    .option-input:checked + .option-card .radio-dot {
+      border-color: #0f172a;
+      background-color: #0f172a;
+    }
+    .option-input:checked + .option-card .radio-dot::after {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+    }
+
+    /* SVG Gauge Transition */
+    .gauge-progress {
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+    }
+
+    /* Progress Bar Transition */
+    .bar-fill {
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }
+
+    /* Print Optimizations */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-slate-900 selection:text-white">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+          100
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-bold text-slate-900 tracking-tight leading-tight truncate">
+            Indian Metabolic Health Score
+          </h1>
+          <p class="text-[11px] sm:text-sm text-slate-500 truncate">
+            Beyond Western BMI • Asian-Indian ICMR &amp; JAPI Framework
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 self-end sm:self-auto">
+        <button
+          id="btn-reset"
+          type="button"
+          class="min-h-[44px] sm:min-h-0 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 active:scale-[0.98] transition cursor-pointer"
+        >
+          Reset
+        </button>
+        <button
+          id="btn-print"
+          type="button"
+          class="min-h-[44px] sm:min-h-0 px-3.5 py-2 text-xs sm:text-sm font-medium text-white bg-slate-900 rounded-xl hover:bg-slate-800 active:scale-[0.98] transition shadow-sm cursor-pointer flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 pb-28 lg:pb-10">
+
+    <!-- Two-Column Dashboard Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- LEFT COLUMN: INPUTS (7 cols) -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- Card 1: Gender, Height & Weight (10 pts) -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Parameters 1 &amp; 2</span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Gender, Height &amp; Weight (Asian-Indian BMI)</h2>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700 shrink-0">Max 10 pts</span>
+          </div>
+
+          <!-- Gender Toggle -->
+          <div class="mb-5">
+            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Biological Sex</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                id="gender-male"
+                data-gender="male"
+                class="gender-btn py-3 px-4 rounded-xl border-2 font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <span>♂</span> Male
+              </button>
+              <button
+                type="button"
+                id="gender-female"
+                data-gender="female"
+                class="gender-btn py-3 px-4 rounded-xl border-2 font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <span>♀</span> Female
+              </button>
+            </div>
+            <p class="mt-2.5 text-xs text-slate-500 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+              <strong class="text-slate-700">Clinical Note:</strong> Official ICMR/JAPI Asian-Indian BMI cutoffs apply to both men and women (Underweight &lt;18.5, Normal 18.5–22.9, Overweight 23.0–24.9, Obese ≥25.0). Biological sex adjusts your optimal lean-frame weight target, muscle-override ceiling, waist cutoff, and DXA body-fat threshold.
+            </p>
+          </div>
+
+          <!-- Height & Weight Inputs Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Height Input -->
+            <div class="bg-slate-50/70 border border-slate-200 rounded-xl p-4">
+              <div class="flex items-center justify-between mb-2.5">
+                <label class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Height</label>
+                <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 text-xs font-semibold">
+                  <button type="button" id="unit-ftin" class="px-2.5 py-1 rounded-md transition cursor-pointer">ft / in</button>
+                  <button type="button" id="unit-cm" class="px-2.5 py-1 rounded-md transition cursor-pointer">cm</button>
+                </div>
+              </div>
+
+              <!-- Feet & Inches -->
+              <div id="height-ftin-group" class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="input-ft" class="block text-[11px] font-medium text-slate-500 mb-1">Feet</label>
+                  <select id="input-ft" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <option value="4">4 ft</option>
+                    <option value="5" selected>5 ft</option>
+                    <option value="6">6 ft</option>
+                    <option value="7">7 ft</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="input-in" class="block text-[11px] font-medium text-slate-500 mb-1">Inches</label>
+                  <select id="input-in" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <option value="0">0 in</option>
+                    <option value="1">1 in</option>
+                    <option value="2">2 in</option>
+                    <option value="3">3 in</option>
+                    <option value="4">4 in</option>
+                    <option value="5">5 in</option>
+                    <option value="6">6 in</option>
+                    <option value="7">7 in</option>
+                    <option value="8">8 in</option>
+                    <option value="9" selected>9 in</option>
+                    <option value="10">10 in</option>
+                    <option value="11">11 in</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Centimeters -->
+              <div id="height-cm-group" class="hidden">
+                <label for="input-cm" class="block text-[11px] font-medium text-slate-500 mb-1">Centimeters (cm)</label>
+                <input
+                  type="number"
+                  id="input-cm"
+                  min="120"
+                  max="225"
+                  step="0.5"
+                  value="175.3"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900"
+                />
+              </div>
+            </div>
+
+            <!-- Weight Input -->
+            <div class="bg-slate-50/70 border border-slate-200 rounded-xl p-4">
+              <div class="flex items-center justify-between mb-2.5">
+                <label for="input-weight" class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Weight</label>
+                <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 text-xs font-semibold">
+                  <button type="button" id="unit-kg" class="px-2.5 py-1 rounded-md transition cursor-pointer">kg</button>
+                  <button type="button" id="unit-lbs" class="px-2.5 py-1 rounded-md transition cursor-pointer">lbs</button>
+                </div>
+              </div>
+              <div>
+                <label id="weight-sublabel" for="input-weight" class="block text-[11px] font-medium text-slate-500 mb-1">Kilograms (kg)</label>
+                <input
+                  type="number"
+                  id="input-weight"
+                  min="30"
+                  max="500"
+                  step="0.5"
+                  value="68"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: Visible Fat (20 pts) WITH VISUAL REFERENCE ILLUSTRATIONS -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Parameter 3</span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Visible Fat (Belly / Visceral)</h2>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700 shrink-0">Max 20 pts</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5" id="group-fat">
+            <!-- Populated via JS with Male/Female Side-Profile SVGs -->
+          </div>
+        </section>
+
+        <!-- Card 3: Muscularity (15 pts) WITH VISUAL REFERENCE ILLUSTRATIONS -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Parameter 4</span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Muscularity (Glucose Sink)</h2>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700 shrink-0">Max 15 pts</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5" id="group-muscle">
+            <!-- Populated via JS with Male/Female Front-View SVGs -->
+          </div>
+        </section>
+
+        <!-- Card 4: Daily Workout (15 pts) -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Parameter 5</span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Daily Workout &amp; Resistance Training</h2>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700 shrink-0">Max 15 pts</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="group-workout">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+        <!-- Card 5: All-Day Activity / NEAT (10 pts) -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Parameter 6</span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">All-Day Activity Pattern (NEAT)</h2>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700 shrink-0">Max 10 pts</span>
+          </div>
+          <div class="grid grid-cols-1 gap-3" id="group-neat">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+        <!-- Card 6: Daily Carbs (15 pts) -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Parameter 7</span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Daily Carbohydrate Intake</h2>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700 shrink-0">Max 15 pts</span>
+          </div>
+          <div class="grid grid-cols-1 gap-3" id="group-carbs">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+        <!-- Card 7: Protein Sources (15 pts) -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Parameter 8</span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Primary Protein Sources (Bioavailability)</h2>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700 shrink-0">Max 15 pts</span>
+          </div>
+          <div class="grid grid-cols-1 gap-3" id="group-protein">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: LIVE STICKY RESULTS DASHBOARD (5 cols) -->
+      <aside id="results-dashboard" class="lg:col-span-5 lg:sticky lg:top-24 space-y-5 scroll-mt-20">
+
+        <!-- Score Gauge Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm print-break-avoid">
+          <div class="flex flex-col items-center text-center">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+              Your Metabolic Health Score
+            </span>
+
+            <!-- Animated SVG Circular Gauge -->
+            <div class="relative w-44 h-44 flex items-center justify-center mb-4">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 160 160">
+                <circle
+                  cx="80"
+                  cy="80"
+                  r="68"
+                  fill="none"
+                  stroke="#e2e8f0"
+                  stroke-width="12"
+                />
+                <circle
+                  id="gauge-circle"
+                  class="gauge-progress"
+                  cx="80"
+                  cy="80"
+                  r="68"
+                  fill="none"
+                  stroke="#10b981"
+                  stroke-width="12"
+                  stroke-linecap="round"
+                  stroke-dasharray="427.256"
+                  stroke-dashoffset="427.256"
+                />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="total-score-num" class="text-5xl font-extrabold tracking-tight text-slate-900">0</span>
+                <span class="text-xs font-semibold text-slate-400 mt-0.5">OUT OF 100</span>
+              </div>
+            </div>
+
+            <!-- Category Badge -->
+            <div id="score-category-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold mb-1">
+              Calculating...
+            </div>
+            <p id="score-category-sub" class="text-xs text-slate-500 max-w-xs">
+              Based on body composition, muscle sink, movement, and diet quality.
+            </p>
+          </div>
+
+          <!-- Dynamic Special Alert Banners -->
+          <div id="alerts-container" class="mt-5 space-y-2.5"></div>
+        </div>
+
+        <!-- Gender-Specific Asian-Indian BMI & Clinical Benchmark Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm print-break-avoid">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">
+              Asian-Indian Clinical Benchmarks
+            </h3>
+            <span id="benchmark-gender-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+              Male
+            </span>
+          </div>
+
+          <!-- BMI Comparison Row -->
+          <div class="grid grid-cols-3 gap-2.5 mb-4">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-center">
+              <div class="text-[11px] font-medium text-slate-500">Your BMI</div>
+              <div id="bmi-value" class="text-xl font-extrabold text-slate-900 mt-0.5">--</div>
+              <div class="text-[10px] text-slate-400">kg/m²</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-center">
+              <div class="text-[11px] font-medium text-slate-500">Indian (ICMR)</div>
+              <div id="bmi-indian-class" class="text-xs font-bold mt-1.5 px-2 py-0.5 rounded-md inline-block">--</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-center">
+              <div class="text-[11px] font-medium text-slate-500">Western (WHO)</div>
+              <div id="bmi-western-class" class="text-xs font-bold mt-1.5 px-2 py-0.5 rounded-md inline-block">--</div>
+            </div>
+          </div>
+
+          <!-- Clinical Thresholds List -->
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-center justify-between py-2 border-b border-slate-100">
+              <span class="text-slate-500 font-medium">Optimal Weight Range</span>
+              <span id="healthy-weight-range" class="font-bold text-slate-900 text-right">--</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-slate-100">
+              <span class="text-slate-500 font-medium">Target Waist Cutoff</span>
+              <span id="waist-cutoff" class="font-bold text-slate-900 text-right">--</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-slate-100">
+              <span class="text-slate-500 font-medium">Waist-to-Height (&lt; 0.5)</span>
+              <span id="whtr-cutoff" class="font-bold text-slate-900 text-right">--</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5">
+              <span class="text-slate-500 font-medium">DXA Body Fat Obesity Cutoff</span>
+              <span id="dxa-cutoff" class="font-bold text-slate-900 text-right">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-Parameter Breakdown Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm print-break-avoid">
+          <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">
+            7-Parameter Breakdown
+          </h3>
+          <div id="breakdown-container" class="space-y-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Priority Action Plan Card -->
+        <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm print-break-avoid">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <h3 class="text-sm font-bold uppercase tracking-wider">Priority Action Plan</h3>
+          </div>
+          <div id="action-plan-container" class="space-y-3 text-xs leading-relaxed">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- Footer Disclaimer -->
+    <footer class="mt-10 pt-6 border-t border-slate-200 text-center text-xs text-slate-400">
+      Educational metabolic risk assessment aligned with Asian-Indian Consensus Guidelines (JAPI / ICMR-NIN). Not a substitute for clinical medical diagnosis.
+    </footer>
+  </main>
+
+  <!-- Mobile Sticky Bottom Live Score Bar (< 1024px / lg:hidden) -->
+  <div id="mobile-score-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_-4px_rgba(15,23,42,0.12)] px-4 py-3 no-print">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="mobile-score-pill" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-sm shrink-0">
+          -- / 100
+        </div>
+        <div class="min-w-0">
+          <div id="mobile-tier-label" class="text-xs font-bold text-slate-900 truncate">Calculating...</div>
+          <div id="mobile-bmi-readout" class="text-[11px] font-medium text-slate-500 truncate">BMI: --</div>
+        </div>
+      </div>
+      <a
+        href="#results-dashboard"
+        class="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1 shrink-0 hover:bg-slate-800 active:scale-[0.98] transition"
+      >
+        See Breakdown
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Indian Metabolic Health Score Calculator (100-Point System)
+     * Self-contained vanilla JS application logic with gender-adaptive SVG illustrations.
+     */
+    (function () {
+      // =========================================================================
+      // 1. CONFIGURATION & SCORING OPTIONS
+      // =========================================================================
+      const RADIO_GROUPS = {
+        fat: {
+          name: 'fat',
+          label: 'Visible Fat (Belly)',
+          max: 20,
+          visual: true,
+          options: [
+            { value: 'lean', title: 'Lean / Flat Stomach', desc: 'No overhang, tight waistline', pts: 20 },
+            { value: 'slight', title: 'Slight Lower-Belly', desc: 'Small pinchable pouch below navel', pts: 12 },
+            { value: 'potbelly', title: 'Noticeable Pot Belly', desc: 'Protruding belly with skinny limbs', pts: 4 },
+            { value: 'heavy', title: 'Heavy Abdominal Fat', desc: 'Marked central & overall excess fat', pts: 0 },
+          ],
+        },
+        muscle: {
+          name: 'muscle',
+          label: 'Muscularity',
+          max: 15,
+          visual: true,
+          options: [
+            { value: 'high', title: 'High / Athletic', desc: 'Visibly defined muscle & strength', pts: 15 },
+            { value: 'moderate', title: 'Moderate / Average', desc: 'Functional tone, average build', pts: 9 },
+            { value: 'low', title: 'Low / Skinny Limbs', desc: 'Thin arms/legs, low lean mass', pts: 3 },
+            { value: 'verylow', title: 'Very Low / Frail', desc: 'Sarcopenic / very low muscle', pts: 0 },
+          ],
+        },
+        workout: {
+          name: 'workout',
+          label: 'Daily Workout',
+          max: 15,
+          options: [
+            { value: 'strength_cardio', title: 'Strength (3–5x/wk) + Cardio', desc: 'Progressive resistance + aerobic', pts: 15 },
+            { value: 'strength_or_sports', title: 'Strength OR Intense Sports', desc: '2–3 structured sessions/week', pts: 11 },
+            { value: 'walk_yoga', title: 'Walking / Light Yoga Only', desc: 'Low-intensity movement only', pts: 6 },
+            { value: 'none', title: 'None (0–1x/wk)', desc: 'No structured exercise', pts: 0 },
+          ],
+        },
+        neat: {
+          name: 'neat',
+          label: 'All-Day Activity (NEAT)',
+          max: 10,
+          options: [
+            { value: 'active', title: 'Active Throughout the Day', desc: 'On feet often, hourly breaks, 8,000+ steps', pts: 10 },
+            { value: 'active_sedentary', title: 'Active-Sedentary', desc: '1 hr workout, but sits 8–10 hrs continuously', pts: 5 },
+            { value: 'sedentary', title: 'Sedentary', desc: 'Desk-bound all day, under 4,000 steps', pts: 0 },
+          ],
+        },
+        carbs: {
+          name: 'carbs',
+          label: 'Daily Carbs',
+          max: 15,
+          options: [
+            { value: 'under50', title: 'Under 50g / day (Very Low-Carb)', desc: 'Minimal grains, sugars & starches', pts: 15 },
+            { value: '50to150', title: '50 – 150g / day (Moderate)', desc: 'Portion-controlled carbs timed around activity', pts: 11 },
+            { value: 'over150', title: 'Over 150g / day (High-Carb)', desc: 'Typical staple-heavy rice/roti/sweets diet', pts: 2 },
+          ],
+        },
+        protein: {
+          name: 'protein',
+          label: 'Protein Sources',
+          max: 15,
+          options: [
+            { value: 'high', title: 'High-Quality Bioavailable Protein', desc: 'Meat, Fish, Eggs, Dairy / Paneer / Whey', pts: 15 },
+            { value: 'mixed', title: 'Mixed Sources', desc: 'Some Dairy / Eggs combined with plant sources', pts: 9 },
+            { value: 'plant', title: 'Low-Quality Plant-Based Only', desc: 'Primarily Dal, Roti, Rice, Beans (carb-heavy)', pts: 3 },
+          ],
+        },
+      };
+
+      const DEFAULT_INPUTS = {
+        gender: 'male',
+        ft: 5,
+        in: 9,
+        weightKg: 68,
+        fat: 'lean',
+        muscle: 'high',
+        workout: 'strength_cardio',
+        neat: 'active',
+        carbs: '50to150',
+        protein: 'high',
+      };
+
+      // Actionable recommendations keyed by parameter
+      const ACTION_ADVICE = {
+        bmi: {
+          title: 'Re-align Weight to Asian-Indian Range',
+          text: 'Aim for your gender-adjusted Asian-Indian BMI target while preserving lean muscle. Focus on slow, sustainable fat loss rather than crash dieting.',
+        },
+        fat: {
+          title: 'Target Visceral Belly Fat Directly',
+          text: 'Your abdominal fat is the #1 driver of insulin resistance. Combine a modest calorie deficit with 10–15 min post-meal walks and cut liquid calories/refined oils.',
+        },
+        muscle: {
+          title: 'Expand Your Skeletal Muscle "Glucose Sink"',
+          text: 'Muscle absorbs 70–80% of post-meal blood sugar. Prioritize progressive overload resistance training 3x/week to build lean mass on your limbs and back.',
+        },
+        workout: {
+          title: 'Upgrade from Walking to Resistance Training',
+          text: 'Walking alone will not reverse the thin-fat phenotype. Add 3 days/week of compound strength training (squats, push-ups, rows, weights) plus Zone-2 cardio.',
+        },
+        neat: {
+          title: 'Break Up Long Desk-Sitting Blocks',
+          text: 'Even a 1-hour workout cannot undo 9 hours of continuous sitting. Stand or walk 3–5 minutes every hour and target 8,000+ daily steps.',
+        },
+        carbs: {
+          title: 'Dial Back High-Glycemic Refined Staples',
+          text: 'Cut back white rice, polished wheat rotis, and sugary chai. Keep daily carbs controlled (50–150g or lower) and pair them with fiber and protein.',
+        },
+        protein: {
+          title: 'Upgrade to High-Bioavailability Protein',
+          text: 'Dal and grains are mostly carbs with incomplete amino acids. Anchor every meal with eggs, fish, lean meat, paneer, Greek yogurt/curd, or whey isolate (1.2–1.6g/kg).',
+        },
+      };
+
+      // =========================================================================
+      // 1B. GENDER-ADAPTIVE INLINE SVG ANATOMICAL ILLUSTRATIONS
+      // =========================================================================
+      function getFatSVG(level, gender) {
+        const isF = gender === 'female';
+        // Side-profile torso facing right (viewBox 0 0 120 110)
+        // Head + Neck + Back + Glutes/Thigh + Front Chest/Abdomen
+        const head = `<circle cx="52" cy="16" r="8.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>`;
+        let bodyPath = '';
+        let accentOverlay = '';
+
+        if (level === 'lean') {
+          bodyPath = isF
+            ? `M49,25 L45,30 C40,42 42,58 43,68 C39,76 41,88 45,104 L61,104 C62,88 64,76 63,68 C62,58 63,50 67,44 C69,40 66,35 61,32 L57,25 Z`
+            : `M48,25 L43,31 C40,45 42,60 44,70 C42,80 43,92 46,104 L62,104 C63,90 64,78 63,68 C63,56 64,46 65,36 L58,25 Z`;
+          accentOverlay = `
+            <path d="${isF ? 'M64,52 Q63,62 63,72' : 'M64,48 Q63,60 63,72'}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="88" cy="24" r="8" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+            <path d="M84.5,24 L87,26.5 L92,21.5" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          `;
+        } else if (level === 'slight') {
+          bodyPath = isF
+            ? `M49,25 L45,30 C40,42 42,58 43,68 C39,76 41,88 45,104 L61,104 C62,88 65,78 67,72 C71,64 67,54 67,44 C69,40 66,35 61,32 L57,25 Z`
+            : `M48,25 L43,31 C40,45 42,60 44,70 C42,80 43,92 46,104 L62,104 C63,90 65,80 68,72 C71,64 66,54 65,36 L58,25 Z`;
+          accentOverlay = `
+            <ellipse cx="64" cy="67" rx="6.5" ry="9" fill="#fbbf24" fill-opacity="0.35"/>
+            <path d="M65,56 Q72,66 66,76" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 2.5"/>
+          `;
+        } else if (level === 'potbelly') {
+          // Classic Thin-Fat: slender back/limbs, distinctly protruding rounded belly
+          bodyPath = isF
+            ? `M49,25 L45,30 C41,42 43,58 44,68 C41,76 42,88 46,104 L59,104 C60,88 63,80 71,76 C83,69 81,51 67,44 C68,40 65,35 60,32 L56,25 Z`
+            : `M48,25 L44,31 C41,45 43,60 45,70 C43,80 44,92 47,104 L60,104 C61,90 64,81 73,77 C86,70 83,50 65,37 L57,25 Z`;
+          accentOverlay = `
+            <ellipse cx="68" cy="63" rx="12" ry="13" fill="#f97316" fill-opacity="0.38"/>
+            <ellipse cx="70" cy="64" rx="7" ry="8" fill="#ea580c" fill-opacity="0.45"/>
+            <path d="M68,47 C82,53 84,71 71,78" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/>
+          `;
+        } else {
+          // Heavy abdominal / overall fat
+          bodyPath = isF
+            ? `M49,25 L42,30 C35,44 37,62 39,72 C36,82 39,92 43,104 L65,104 C67,90 73,83 82,78 C95,69 91,47 71,39 C70,35 66,31 61,29 L57,25 Z`
+            : `M48,25 L40,31 C34,46 37,62 40,73 C38,83 40,93 44,104 L66,104 C68,90 74,84 84,78 C97,68 92,45 68,35 L58,25 Z`;
+          accentOverlay = `
+            <ellipse cx="70" cy="62" rx="16" ry="16" fill="#e11d48" fill-opacity="0.32"/>
+            <ellipse cx="73" cy="63" rx="10" ry="11" fill="#be123c" fill-opacity="0.42"/>
+            <path d="M70,42 C91,48 95,72 80,81" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/>
+          `;
+        }
+
+        // Slender arm hint on side profile
+        const armPath =
+          level === 'heavy'
+            ? `<path d="M51,37 C48,49 48,60 51,69" fill="none" stroke="#64748b" stroke-width="4.5" stroke-linecap="round"/>`
+            : `<path d="M52,37 C50,49 50,60 52,69" fill="none" stroke="#64748b" stroke-width="${level === 'potbelly' ? '2.8' : '3.4'}" stroke-linecap="round"/>`;
+
+        return `
+          <svg viewBox="0 0 120 110" class="w-full h-24 sm:h-28 mx-auto" aria-hidden="true">
+            <rect x="6" y="4" width="108" height="102" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+            ${head}
+            <path d="${bodyPath}" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+            ${accentOverlay}
+            ${armPath}
+          </svg>
+        `;
+      }
+
+      function getMuscleSVG(level, gender) {
+        const isF = gender === 'female';
+        // Front-view upper body & limbs (viewBox 0 0 120 110)
+        const head = `<circle cx="60" cy="17" r="8.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>`;
+        let torsoPath = '';
+        let armsPath = '';
+        let detailLines = '';
+
+        if (level === 'high') {
+          // Broad/toned shoulders, defined arms, V-taper (male) or toned athletic (female)
+          torsoPath = isF
+            ? `M55,26 L42,32 C38,34 39,46 43,54 L47,72 C44,82 44,94 46,104 L74,104 C76,94 76,82 73,72 L77,54 C81,46 82,34 78,32 L65,26 Z`
+            : `M54,26 L36,31 C32,33 34,46 40,56 L46,74 L46,104 L74,104 L74,74 L80,56 C86,46 88,33 84,31 L66,26 Z`;
+          armsPath = isF
+            ? `M40,34 C33,40 31,52 33,66 L39,66 C39,55 41,46 43,42 M80,34 C87,40 89,52 87,66 L81,66 C81,55 79,46 77,42`
+            : `M35,33 C25,40 24,54 28,70 L36,70 C36,57 38,48 41,44 M85,33 C95,40 96,54 92,70 L84,70 C84,57 82,48 79,44`;
+          detailLines = `
+            <path d="${isF ? 'M47,44 Q60,49 73,44 M54,58 L54,70 M66,58 L66,70' : 'M44,44 Q60,50 76,44 M53,55 L53,70 M67,55 L67,70 M54,60 L66,60 M54,66 L66,66'}" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="${isF ? 'M35,44 Q33,52 35,60 M85,44 Q87,52 85,60' : 'M30,44 Q27,53 31,63 M90,44 Q93,53 89,63'}" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+          `;
+        } else if (level === 'moderate') {
+          torsoPath = isF
+            ? `M55,26 L44,32 L45,56 L48,72 C45,82 45,94 47,104 L73,104 C75,94 75,82 72,72 L75,56 L76,32 L65,26 Z`
+            : `M55,26 L41,32 L43,58 L46,74 L46,104 L74,104 L74,74 L77,58 L79,32 L65,26 Z`;
+          armsPath = `M42,33 C36,42 35,54 37,69 L42,69 C42,56 43,47 44,42 M78,33 C84,42 85,54 83,69 L78,69 C78,56 77,47 76,42`;
+          detailLines = `
+            <path d="M48,45 Q60,48 72,45" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M38,46 L38,58 M82,46 L82,58" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round"/>
+          `;
+        } else if (level === 'low') {
+          // Narrow shoulders, thin arms, slightly softer midsection
+          torsoPath = isF
+            ? `M56,26 L47,33 L46,56 C44,64 44,72 47,78 L48,104 L72,104 L73,78 C76,72 76,64 74,56 L73,33 L64,26 Z`
+            : `M56,26 L46,33 L45,56 C43,64 44,73 47,78 L48,104 L72,104 L73,78 C76,73 77,64 75,56 L74,33 L64,26 Z`;
+          armsPath = `M46,34 C41,44 40,56 41,70 L44,70 C44,58 45,48 46,42 M74,34 C79,44 80,56 79,70 L76,70 C76,58 75,48 74,42`;
+          detailLines = `
+            <path d="M41,48 L41,62 M79,48 L79,62" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 2.5"/>
+          `;
+        } else {
+          // Very low / frail: very narrow frame, sloped shoulders, minimal limb volume
+          torsoPath = `M57,26 L49,35 L49,74 L50,104 L70,104 L71,74 L71,35 L63,26 Z`;
+          armsPath = `M49,36 C45,46 45,58 46,71 L48,71 C48,59 48,49 49,42 M71,36 C75,46 75,58 74,71 L72,71 C72,59 72,49 71,42`;
+          detailLines = `
+            <path d="M46,48 L46,64 M74,48 L74,64" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 2.5"/>
+            <path d="M51,33 L56,28 M69,33 L64,28" fill="none" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 120 110" class="w-full h-24 sm:h-28 mx-auto" aria-hidden="true">
+            <rect x="6" y="4" width="108" height="102" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+            ${head}
+            <path d="${armsPath}" fill="#e2e8f0" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="${torsoPath}" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+            ${detailLines}
+          </svg>
+        `;
+      }
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        gender: 'male',
+        heightUnit: 'ftin', // 'ftin' | 'cm'
+        weightUnit: 'kg',   // 'kg' | 'lbs'
+        ft: 5,
+        in: 9,
+        cm: 175.3,
+        weightKg: 68,
+        fat: 'lean',
+        muscle: 'high',
+        workout: 'strength_cardio',
+        neat: 'active',
+        carbs: '50to150',
+        protein: 'high',
+      };
+
+      // =========================================================================
+      // 3. DOM REFERENCES
+      // =========================================================================
+      const els = {
+        genderBtns: document.querySelectorAll('.gender-btn'),
+        unitFtIn: document.getElementById('unit-ftin'),
+        unitCm: document.getElementById('unit-cm'),
+        heightFtInGroup: document.getElementById('height-ftin-group'),
+        heightCmGroup: document.getElementById('height-cm-group'),
+        inputFt: document.getElementById('input-ft'),
+        inputIn: document.getElementById('input-in'),
+        inputCm: document.getElementById('input-cm'),
+        unitKg: document.getElementById('unit-kg'),
+        unitLbs: document.getElementById('unit-lbs'),
+        weightSublabel: document.getElementById('weight-sublabel'),
+        inputWeight: document.getElementById('input-weight'),
+        gaugeCircle: document.getElementById('gauge-circle'),
+        totalScoreNum: document.getElementById('total-score-num'),
+        scoreCategoryBadge: document.getElementById('score-category-badge'),
+        scoreCategorySub: document.getElementById('score-category-sub'),
+        alertsContainer: document.getElementById('alerts-container'),
+        benchmarkGenderPill: document.getElementById('benchmark-gender-pill'),
+        bmiValue: document.getElementById('bmi-value'),
+        bmiIndianClass: document.getElementById('bmi-indian-class'),
+        bmiWesternClass: document.getElementById('bmi-western-class'),
+        healthyWeightRange: document.getElementById('healthy-weight-range'),
+        waistCutoff: document.getElementById('waist-cutoff'),
+        whtrCutoff: document.getElementById('whtr-cutoff'),
+        dxaCutoff: document.getElementById('dxa-cutoff'),
+        breakdownContainer: document.getElementById('breakdown-container'),
+        actionPlanContainer: document.getElementById('action-plan-container'),
+        btnReset: document.getElementById('btn-reset'),
+        btnPrint: document.getElementById('btn-print'),
+        mobileScorePill: document.getElementById('mobile-score-pill'),
+        mobileTierLabel: document.getElementById('mobile-tier-label'),
+        mobileBmiReadout: document.getElementById('mobile-bmi-readout'),
+      };
+
+      // =========================================================================
+      // 4. INITIALIZATION & UI RENDERING
+      // =========================================================================
+      function renderRadioGroups() {
+        Object.keys(RADIO_GROUPS).forEach((key) => {
+          const group = RADIO_GROUPS[key];
+          const container = document.getElementById(`group-${key}`);
+          if (!container) return;
+
+          if (group.visual) {
+            container.innerHTML = group.options
+              .map((opt) => {
+                const id = `${key}-${opt.value}`;
+                const checked = state[key] === opt.value ? 'checked' : '';
+                const svg =
+                  key === 'fat'
+                    ? getFatSVG(opt.value, state.gender)
+                    : getMuscleSVG(opt.value, state.gender);
+                return `
+                  <label for="${id}" class="cursor-pointer block">
+                    <input
+                      type="radio"
+                      name="${key}"
+                      id="${id}"
+                      value="${opt.value}"
+                      class="option-input sr-only"
+                      ${checked}
+                    />
+                    <div class="option-card h-full rounded-xl border border-slate-200 p-2.5 sm:p-3 flex flex-col justify-between bg-white">
+                      <div>
+                        <div class="flex items-center justify-between gap-1 mb-2">
+                          <span class="radio-dot w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 transition"></span>
+                          <span class="text-[11px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md shrink-0">
+                            ${opt.pts} pts
+                          </span>
+                        </div>
+                        <div class="mb-2">${svg}</div>
+                      </div>
+                      <div class="text-center">
+                        <div class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">${opt.title}</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">${opt.desc}</div>
+                      </div>
+                    </div>
+                  </label>
+                `;
+              })
+              .join('');
+          } else {
+            container.innerHTML = group.options
+              .map((opt) => {
+                const id = `${key}-${opt.value}`;
+                const checked = state[key] === opt.value ? 'checked' : '';
+                return `
+                  <label for="${id}" class="cursor-pointer block">
+                    <input
+                      type="radio"
+                      name="${key}"
+                      id="${id}"
+                      value="${opt.value}"
+                      class="option-input sr-only"
+                      ${checked}
+                    />
+                    <div class="option-card h-full rounded-xl border border-slate-200 p-3.5 flex items-start justify-between gap-3 bg-white">
+                      <div class="flex items-start gap-2.5">
+                        <span class="radio-dot mt-0.5 w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 transition"></span>
+                        <div>
+                          <div class="text-sm font-semibold text-slate-900 leading-snug">${opt.title}</div>
+                          <div class="text-xs text-slate-500 mt-0.5 leading-snug">${opt.desc}</div>
+                        </div>
+                      </div>
+                      <span class="text-xs font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md shrink-0">
+                        ${opt.pts} pts
+                      </span>
+                    </div>
+                  </label>
+                `;
+              })
+              .join('');
+          }
+
+          container.querySelectorAll('input[type="radio"]').forEach((input) => {
+            input.addEventListener('change', (e) => {
+              state[key] = e.target.value;
+              updateDashboard();
+            });
+          });
+        });
+      }
+
+      function syncInputsFromState() {
+        // Gender buttons
+        els.genderBtns.forEach((btn) => {
+          const isSelected = btn.dataset.gender === state.gender;
+          if (isSelected) {
+            btn.classList.add('border-slate-900', 'bg-slate-900', 'text-white', 'shadow-sm');
+            btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700', 'hover:bg-slate-50');
+          } else {
+            btn.classList.remove('border-slate-900', 'bg-slate-900', 'text-white', 'shadow-sm');
+            btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700', 'hover:bg-slate-50');
+          }
+        });
+
+        // Height unit toggle
+        if (state.heightUnit === 'ftin') {
+          els.unitFtIn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+          els.unitFtIn.classList.remove('text-slate-500');
+          els.unitCm.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+          els.unitCm.classList.add('text-slate-500');
+          els.heightFtInGroup.classList.remove('hidden');
+          els.heightCmGroup.classList.add('hidden');
+        } else {
+          els.unitCm.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+          els.unitCm.classList.remove('text-slate-500');
+          els.unitFtIn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+          els.unitFtIn.classList.add('text-slate-500');
+          els.heightCmGroup.classList.remove('hidden');
+          els.heightFtInGroup.classList.add('hidden');
+        }
+
+        els.inputFt.value = state.ft;
+        els.inputIn.value = state.in;
+        els.inputCm.value = state.cm;
+
+        // Weight unit toggle
+        if (state.weightUnit === 'kg') {
+          els.unitKg.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+          els.unitKg.classList.remove('text-slate-500');
+          els.unitLbs.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+          els.unitLbs.classList.add('text-slate-500');
+          els.weightSublabel.textContent = 'Kilograms (kg)';
+          els.inputWeight.value = +state.weightKg.toFixed(1);
+        } else {
+          els.unitLbs.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+          els.unitLbs.classList.remove('text-slate-500');
+          els.unitKg.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+          els.unitKg.classList.add('text-slate-500');
+          els.weightSublabel.textContent = 'Pounds (lbs)';
+          els.inputWeight.value = +(state.weightKg * 2.20462).toFixed(1);
+        }
+
+        // Radio inputs
+        Object.keys(RADIO_GROUPS).forEach((key) => {
+          const radio = document.querySelector(`input[name="${key}"][value="${state[key]}"]`);
+          if (radio) radio.checked = true;
+        });
+      }
+
+      // =========================================================================
+      // 5. UNIT CONVERSION & CLINICAL SCORING ENGINE
+      // =========================================================================
+      function ftInToCm(ft, inches) {
+        return (Number(ft) * 12 + Number(inches)) * 2.54;
+      }
+
+      function cmToFtIn(cm) {
+        const totalInches = Math.round(cm / 2.54);
+        const ft = Math.floor(totalInches / 12);
+        const inches = totalInches % 12;
+        return { ft: Math.min(7, Math.max(4, ft)), in: inches };
+      }
+
+      function getOptionPts(groupKey, value) {
+        const opt = RADIO_GROUPS[groupKey].options.find((o) => o.value === value);
+        return opt ? opt.pts : 0;
+      }
+
+      function calculateBMIScore(bmi, gender, fat, muscle) {
+        let pts = 0;
+        let muscleOverride = false;
+        const isLeanAthletic = fat === 'lean' && muscle === 'high';
+
+        if (gender === 'male') {
+          if (bmi >= 18.5 && bmi <= 22.9) pts = 10;
+          else if (bmi >= 23.0 && bmi <= 24.9) pts = 6;
+          else if (bmi < 18.5) pts = 4;
+          else if (bmi >= 25.0 && bmi <= 27.4) pts = 2;
+          else pts = 0;
+
+          if (isLeanAthletic && bmi >= 25.0 && bmi <= 28.5) {
+            pts = 10;
+            muscleOverride = true;
+          }
+        } else {
+          // Female gender-adjusted Asian-Indian BMI scoring
+          if (bmi >= 18.5 && bmi <= 22.4) pts = 10;
+          else if (bmi >= 22.5 && bmi <= 24.9) pts = 6;
+          else if (bmi < 18.5) pts = 4;
+          else if (bmi >= 25.0 && bmi <= 27.4) pts = 2;
+          else pts = 0;
+
+          if (isLeanAthletic && bmi >= 25.0 && bmi <= 27.4) {
+            pts = 10;
+            muscleOverride = true;
+          }
+        }
+
+        return { pts, muscleOverride };
+      }
+
+      function getIndianBMIClass(bmi) {
+        if (bmi < 18.5) return { label: 'Underweight', cls: 'bg-sky-100 text-sky-800' };
+        if (bmi < 23.0) return { label: 'Normal', cls: 'bg-emerald-100 text-emerald-800' };
+        if (bmi < 25.0) return { label: 'Overweight', cls: 'bg-amber-100 text-amber-800' };
+        return { label: 'Obese', cls: 'bg-rose-100 text-rose-800' };
+      }
+
+      function getWesternBMIClass(bmi) {
+        if (bmi < 18.5) return { label: 'Underweight', cls: 'bg-sky-100 text-sky-800' };
+        if (bmi < 25.0) return { label: 'Normal', cls: 'bg-emerald-100 text-emerald-800' };
+        if (bmi < 30.0) return { label: 'Overweight', cls: 'bg-amber-100 text-amber-800' };
+        return { label: 'Obese', cls: 'bg-rose-100 text-rose-800' };
+      }
+
+      function getScoreTheme(score) {
+        if (score >= 80) {
+          return {
+            title: 'Metabolically Optimal (Truly Healthy)',
+            sub: 'Strong muscle sink, low visceral risk, and protective daily habits.',
+            stroke: '#10b981', // emerald-500
+            badgeCls: 'bg-emerald-100 text-emerald-800',
+          };
+        }
+        if (score >= 60) {
+          return {
+            title: 'Fairly Healthy (Minor Lifestyle Gaps)',
+            sub: 'Solid foundation. Closing 1–2 small gaps will push you into optimal territory.',
+            stroke: '#0284c7', // sky-600
+            badgeCls: 'bg-sky-100 text-sky-800',
+          };
+        }
+        if (score >= 40) {
+          return {
+            title: 'Borderline / At Risk (Needs Targeted Fixes)',
+            sub: 'Early metabolic vulnerability. Prioritize muscle building and carb/protein upgrades.',
+            stroke: '#f59e0b', // amber-500
+            badgeCls: 'bg-amber-100 text-amber-800',
+          };
+        }
+        return {
+          title: 'High Metabolic Risk (Thin-Fat / Visceral Danger Zone)',
+          sub: 'High risk of insulin resistance regardless of scale weight. Immediate lifestyle reset needed.',
+          stroke: '#e11d48', // rose-600
+          badgeCls: 'bg-rose-100 text-rose-800',
+        };
+      }
+
+      // =========================================================================
+      // 6. UPDATE LIVE DASHBOARD
+      // =========================================================================
+      function updateDashboard() {
+        const heightCm = state.heightUnit === 'ftin' ? ftInToCm(state.ft, state.in) : Number(state.cm);
+        const safeHeightCm = Math.max(120, Math.min(230, heightCm || 170));
+        const heightM = safeHeightCm / 100;
+        const safeWeightKg = Math.max(30, Math.min(250, Number(state.weightKg) || 65));
+
+        const bmi = safeWeightKg / (heightM * heightM);
+        const bmiRounded = +bmi.toFixed(1);
+
+        // Score each parameter
+        const bmiResult = calculateBMIScore(bmiRounded, state.gender, state.fat, state.muscle);
+        const fatPts = getOptionPts('fat', state.fat);
+        const musclePts = getOptionPts('muscle', state.muscle);
+        const workoutPts = getOptionPts('workout', state.workout);
+        const neatPts = getOptionPts('neat', state.neat);
+        const carbsPts = getOptionPts('carbs', state.carbs);
+        const proteinPts = getOptionPts('protein', state.protein);
+
+        const totalScore = bmiResult.pts + fatPts + musclePts + workoutPts + neatPts + carbsPts + proteinPts;
+
+        // 1. Update Gauge & Category
+        const circumference = 2 * Math.PI * 68; // 427.256
+        const offset = circumference - (totalScore / 100) * circumference;
+        const theme = getScoreTheme(totalScore);
+
+        els.gaugeCircle.style.strokeDashoffset = offset;
+        els.gaugeCircle.style.stroke = theme.stroke;
+        els.totalScoreNum.textContent = totalScore;
+        els.scoreCategoryBadge.textContent = theme.title;
+        els.scoreCategoryBadge.className = `inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-1.5 ${theme.badgeCls}`;
+        els.scoreCategorySub.textContent = theme.sub;
+
+        // 1B. Update Mobile Sticky Bottom Score Bar
+        if (els.mobileScorePill) {
+          els.mobileScorePill.textContent = `${totalScore} / 100`;
+          els.mobileScorePill.className = `px-2.5 py-1.5 rounded-xl font-extrabold text-sm shrink-0 ${theme.badgeCls}`;
+          els.mobileTierLabel.textContent = theme.title.split(' (')[0];
+          const indCls = getIndianBMIClass(bmiRounded);
+          els.mobileBmiReadout.textContent = `BMI ${bmiRounded.toFixed(1)} • ${indCls.label} (ICMR)`;
+        }
+
+        // 2. Update Special Alert Banners
+        const alerts = [];
+        if (bmiResult.muscleOverride) {
+          alerts.push({
+            cls: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+            icon: '💪',
+            title: 'Muscle Override Applied',
+            body: `Your BMI (${bmiRounded}) sits in the Obese range on paper, but your lean waist and high skeletal muscle mass restore full BMI points (10/10).`,
+          });
+        }
+
+        const isThinFat =
+          bmiRounded < 23.0 &&
+          (state.fat === 'potbelly' || state.fat === 'heavy' || state.muscle === 'low' || state.muscle === 'verylow');
+        if (isThinFat) {
+          alerts.push({
+            cls: 'bg-rose-50 border-rose-200 text-rose-900',
+            icon: '⚠️',
+            title: 'Thin-Fat Paradox Detected (Yajnik–Yudkin)',
+            body: `Your Asian-Indian BMI (${bmiRounded}) looks "Normal" on the scale, yet low muscle mass or abdominal fat masks elevated visceral risk.`,
+          });
+        }
+
+        if (bmiRounded >= 23.0 && bmiRounded <= 24.9 && !bmiResult.muscleOverride) {
+          alerts.push({
+            cls: 'bg-amber-50 border-amber-200 text-amber-900',
+            icon: '🔍',
+            title: 'Western BMI Trap Alert',
+            body: `Western WHO charts label BMI ${bmiRounded} as "Normal," but Indian ICMR/JAPI guidelines classify ≥23.0 as Overweight due to earlier visceral fat storage.`,
+          });
+        }
+
+        els.alertsContainer.innerHTML = alerts
+          .map(
+            (a) => `
+              <div class="rounded-xl border p-3.5 text-left ${a.cls}">
+                <div class="text-xs font-bold flex items-center gap-1.5 mb-1">
+                  <span>${a.icon}</span>
+                  <span>${a.title}</span>
+                </div>
+                <p class="text-[11px] leading-relaxed opacity-90">${a.body}</p>
+              </div>
+            `
+          )
+          .join('');
+
+        // 3. Update Clinical Benchmarks
+        els.benchmarkGenderPill.textContent = state.gender === 'male' ? '♂ Male Benchmarks' : '♀ Female Benchmarks';
+        els.bmiValue.textContent = bmiRounded.toFixed(1);
+
+        const indianClass = getIndianBMIClass(bmiRounded);
+        const westernClass = getWesternBMIClass(bmiRounded);
+        els.bmiIndianClass.textContent = indianClass.label;
+        els.bmiIndianClass.className = `text-xs font-bold mt-1.5 px-2 py-0.5 rounded-md inline-block ${indianClass.cls}`;
+        els.bmiWesternClass.textContent = westernClass.label;
+        els.bmiWesternClass.className = `text-xs font-bold mt-1.5 px-2 py-0.5 rounded-md inline-block ${westernClass.cls}`;
+
+        // Gender-adjusted optimal weight range (Male: 18.5-22.9, Female: 18.5-22.4)
+        const maxOptimalBmi = state.gender === 'male' ? 22.9 : 22.4;
+        const minKg = (18.5 * heightM * heightM).toFixed(1);
+        const maxKg = (maxOptimalBmi * heightM * heightM).toFixed(1);
+        const minLbs = Math.round(minKg * 2.20462);
+        const maxLbs = Math.round(maxKg * 2.20462);
+        els.healthyWeightRange.textContent = `${minKg}–${maxKg} kg (${minLbs}–${maxLbs} lbs)`;
+
+        els.waistCutoff.textContent =
+          state.gender === 'male' ? '< 90 cm (35.4 in)' : '< 80 cm (31.5 in)';
+
+        const halfHeightCm = (safeHeightCm / 2).toFixed(1);
+        const halfHeightIn = (safeHeightCm / 2 / 2.54).toFixed(1);
+        els.whtrCutoff.textContent = `< ${halfHeightCm} cm (${halfHeightIn} in)`;
+
+        els.dxaCutoff.textContent = state.gender === 'male' ? '> 25.5% Body Fat' : '> 38.0% Body Fat';
+
+        // 4. Update 7-Parameter Breakdown
+        const breakdown = [
+          { key: 'bmi', label: 'Height & Weight (BMI)', pts: bmiResult.pts, max: 10 },
+          { key: 'fat', label: 'Visible Fat (Belly)', pts: fatPts, max: 20 },
+          { key: 'muscle', label: 'Muscularity (Glucose Sink)', pts: musclePts, max: 15 },
+          { key: 'workout', label: 'Daily Workout', pts: workoutPts, max: 15 },
+          { key: 'neat', label: 'All-Day Activity (NEAT)', pts: neatPts, max: 10 },
+          { key: 'carbs', label: 'Daily Carbs', pts: carbsPts, max: 15 },
+          { key: 'protein', label: 'Protein Sources', pts: proteinPts, max: 15 },
+        ];
+
+        els.breakdownContainer.innerHTML = breakdown
+          .map((item) => {
+            const pct = Math.round((item.pts / item.max) * 100);
+            let barColor = 'bg-emerald-500';
+            if (pct < 40) barColor = 'bg-rose-500';
+            else if (pct < 70) barColor = 'bg-amber-500';
+            else if (pct < 90) barColor = 'bg-sky-500';
+
+            return `
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="font-medium text-slate-700">${item.label}</span>
+                  <span class="font-bold text-slate-900">${item.pts} / ${item.max}</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="bar-fill h-full rounded-full ${barColor}" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        // 5. Update Dynamic Priority Action Plan (Top 3 lowest-scoring ratios)
+        const sortedGaps = [...breakdown]
+          .map((b) => ({ ...b, ratio: b.pts / b.max }))
+          .filter((b) => b.ratio < 1)
+          .sort((a, b) => a.ratio - b.ratio)
+          .slice(0, 3);
+
+        if (sortedGaps.length === 0) {
+          els.actionPlanContainer.innerHTML = `
+            <div class="bg-white/10 rounded-xl p-3.5 text-emerald-300 font-medium">
+              Outstanding! You scored full marks across all 7 metabolic parameters. Maintain your resistance training, high-quality protein intake, and daily movement.
+            </div>
+          `;
+        } else {
+          els.actionPlanContainer.innerHTML = sortedGaps
+            .map((gap, idx) => {
+              const advice = ACTION_ADVICE[gap.key];
+              return `
+                <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-bold text-white">${idx + 1}. ${advice.title}</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white/15 text-slate-200 shrink-0">
+                      ${gap.pts}/${gap.max} pts
+                    </span>
+                  </div>
+                  <p class="text-slate-300 text-[11px] leading-relaxed">${advice.text}</p>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      }
+
+      // =========================================================================
+      // 7. EVENT LISTENERS
+      // =========================================================================
+      function bindEvents() {
+        // Gender toggle
+        els.genderBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.gender === btn.dataset.gender) return;
+            state.gender = btn.dataset.gender;
+            renderRadioGroups();
+            syncInputsFromState();
+            updateDashboard();
+          });
+        });
+
+        // Height unit toggles
+        els.unitFtIn.addEventListener('click', () => {
+          if (state.heightUnit === 'ftin') return;
+          const converted = cmToFtIn(state.cm);
+          state.ft = converted.ft;
+          state.in = converted.in;
+          state.heightUnit = 'ftin';
+          syncInputsFromState();
+          updateDashboard();
+        });
+
+        els.unitCm.addEventListener('click', () => {
+          if (state.heightUnit === 'cm') return;
+          state.cm = +ftInToCm(state.ft, state.in).toFixed(1);
+          state.heightUnit = 'cm';
+          syncInputsFromState();
+          updateDashboard();
+        });
+
+        // Height value changes
+        els.inputFt.addEventListener('change', (e) => {
+          state.ft = Number(e.target.value);
+          state.cm = +ftInToCm(state.ft, state.in).toFixed(1);
+          updateDashboard();
+        });
+
+        els.inputIn.addEventListener('change', (e) => {
+          state.in = Number(e.target.value);
+          state.cm = +ftInToCm(state.ft, state.in).toFixed(1);
+          updateDashboard();
+        });
+
+        els.inputCm.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          if (!isNaN(val) && val > 0) {
+            state.cm = val;
+            updateDashboard();
+          }
+        });
+
+        // Weight unit toggles
+        els.unitKg.addEventListener('click', () => {
+          if (state.weightUnit === 'kg') return;
+          state.weightUnit = 'kg';
+          syncInputsFromState();
+          updateDashboard();
+        });
+
+        els.unitLbs.addEventListener('click', () => {
+          if (state.weightUnit === 'lbs') return;
+          state.weightUnit = 'lbs';
+          syncInputsFromState();
+          updateDashboard();
+        });
+
+        // Weight value change
+        els.inputWeight.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          if (!isNaN(val) && val > 0) {
+            state.weightKg = state.weightUnit === 'kg' ? val : val / 2.20462;
+            updateDashboard();
+          }
+        });
+
+        // Reset button
+        els.btnReset.addEventListener('click', () => {
+          const genderChanged = state.gender !== DEFAULT_INPUTS.gender;
+          state.gender = DEFAULT_INPUTS.gender;
+          state.ft = DEFAULT_INPUTS.ft;
+          state.in = DEFAULT_INPUTS.in;
+          state.cm = +ftInToCm(DEFAULT_INPUTS.ft, DEFAULT_INPUTS.in).toFixed(1);
+          state.weightKg = DEFAULT_INPUTS.weightKg;
+          state.fat = DEFAULT_INPUTS.fat;
+          state.muscle = DEFAULT_INPUTS.muscle;
+          state.workout = DEFAULT_INPUTS.workout;
+          state.neat = DEFAULT_INPUTS.neat;
+          state.carbs = DEFAULT_INPUTS.carbs;
+          state.protein = DEFAULT_INPUTS.protein;
+
+          if (genderChanged) renderRadioGroups();
+          syncInputsFromState();
+          updateDashboard();
+        });
+
+        // Print button
+        els.btnPrint.addEventListener('click', () => {
+          window.print();
+        });
+      }
+
+      // =========================================================================
+      // 8. BOOTSTRAP
+      // =========================================================================
+      renderRadioGroups();
+      bindEvents();
+      syncInputsFromState();
+      updateDashboard();
+    })();
+  </script>
+</body>
+</html>
